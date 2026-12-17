@@ -84,7 +84,7 @@ header.top{position:sticky;top:0;z-index:50;background:rgba(10,18,32,.82);backdr
 .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 24px;max-width:var(--max);margin:0 auto;flex-wrap:wrap}
 .brand{font-family:var(--head);font-size:21px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px}
 
-.logo-tile{width:34px;height:34px;border-radius:9px;background:#fff;padding:2px;display:block;flex:none;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.logo-tile{width:36px;height:36px;display:block;flex:none;overflow:visible}
 .foot-logo{display:block;width:min(300px,78vw);height:auto;margin:0 auto 26px;border-radius:18px;background:#fff;padding:14px;box-shadow:0 10px 36px rgba(0,0,0,.45)}
 .brand .mk{display:flex;align-items:flex-end;gap:2px;height:20px}
 .brand .mk i{width:4px;border-radius:1px;background:var(--gold)}
@@ -303,32 +303,71 @@ h2{font-size:clamp(24px,8vw,30px);overflow-wrap:break-word}
 </style>
 <style id="splash-css">
 html.splash body>*:not(#splash){opacity:0}
-html.splash-go body>*:not(#splash){opacity:1;transition:opacity 1s ease .15s}
-#splash{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background .9s ease}
-#splash.fade{background:rgba(255,255,255,0)}
-#splash .stage{position:fixed;left:50%;top:calc(50% - 70px);width:260px;height:260px;margin:-130px 0 0 -130px;background:#fff;border-radius:0;transform-origin:0 0;transition:transform 1s cubic-bezier(.65,0,.25,1),border-radius 1s ease}
-#splash .stage img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
-#splash .stage .sp-navy{transform-origin:20% 50%;animation:spN .8s cubic-bezier(.2,.8,.2,1) .15s forwards}
-#splash .stage .sp-g0{animation:spC .6s cubic-bezier(.3,1.4,.5,1) .8s forwards}
-#splash .stage .sp-b{transform-origin:50% 100%;animation:spB .45s cubic-bezier(.2,.9,.3,1.2) forwards}
-#splash .word{position:fixed;left:0;right:0;top:calc(50% + 80px);text-align:center;opacity:0;animation:spW .7s ease 1.75s forwards;transition:opacity .35s ease}
-#splash .word b{display:block;font:400 clamp(38px,9vw,60px)/1 "Archivo Black",system-ui,sans-serif;color:#10223f;letter-spacing:-.01em}
-#splash .word span{display:block;margin-top:10px;font:600 clamp(14px,3.4vw,22px)/1 "Source Sans 3",system-ui,sans-serif;letter-spacing:.42em;color:#d79e2f;padding-left:.42em}
-#splash.fly .word{opacity:0!important;animation:none}
-@keyframes spN{from{opacity:0;transform:translateX(-22px) scale(.82)}to{opacity:1;transform:none}}
-@keyframes spC{from{opacity:0;transform:translateY(-34px) scale(.9)}to{opacity:1;transform:none}}
-@keyframes spB{from{opacity:0;transform:scaleY(.1)}to{opacity:1;transform:none}}
-@keyframes spW{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-#splash .skip{position:fixed;right:16px;bottom:14px;font:600 13px "Source Sans 3",system-ui,sans-serif;color:#7a889e;background:none;border:0;cursor:pointer;padding:8px}
+html.splash-go body>*:not(#splash){opacity:1;transition:opacity 1s ease .2s}
+#splash{position:fixed;inset:0;z-index:9999;background:#0b1626;transition:background .9s ease .1s}
+#splash.fade{background:rgba(11,22,38,0)}
+#splash::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(242,179,61,.16),transparent 55%),radial-gradient(ellipse at 50% 100%,rgba(77,163,255,.12),transparent 60%);transition:opacity .8s}
+#splash.fade::before{opacity:0}
+#splash .stage{position:fixed;left:50%;top:calc(50% - 60px);width:min(240px,56vw);height:min(240px,56vw);margin:calc(min(240px,56vw)/-2) 0 0 calc(min(240px,56vw)/-2);transform-origin:0 0;transition:transform 1.05s cubic-bezier(.65,0,.25,1)}
+#splash .stage svg{width:100%;height:100%;display:block;overflow:visible}
+#splash .tri,#splash .g0,#splash .gb{opacity:0;transform-box:view-box;will-change:transform,opacity}
+#splash #spWave{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#splash #spWave i{position:absolute;bottom:50%;margin-bottom:-0px;width:10px;border-radius:6px;background:linear-gradient(#ffe29a,#F2B33D 55%,#b9801a);opacity:0;transform-origin:50% 50%;will-change:transform,opacity}
+#splash .word b span,#splash .word span.l{display:inline-block}
+#splash .word{position:fixed;left:0;right:0;top:calc(50% + 92px);text-align:center;opacity:0;transition:opacity .3s ease}
+#splash .word b{display:block;font:400 clamp(36px,9vw,58px)/1 "Archivo Black",system-ui,sans-serif;color:#fff;letter-spacing:-.01em}
+#splash .word b i{font-style:normal;color:#F2B33D;display:inline-block}
+#splash .word>span{display:block;margin-top:12px;font:600 clamp(13px,3.2vw,20px)/1 "Source Sans 3",system-ui,sans-serif;letter-spacing:.44em;color:#c9d3e3;padding-left:.44em}
+#splash.fly .word{opacity:0!important}
+#splash .skip{position:fixed;right:16px;bottom:14px;font:600 13px "Source Sans 3",system-ui,sans-serif;color:#8ea0bb;background:none;border:0;cursor:pointer;padding:8px}
 </style></head>
 <body>
-<div id="splash" aria-hidden="true"><div class="stage" id="spStage"><img class="sp-navy" src="img/sp-navy.png" alt=""><img class="sp-g0" src="img/sp-g0.png" alt=""><img class="sp-b" style="animation-delay:1.1s" src="img/sp-g1.png" alt=""><img class="sp-b" style="animation-delay:1.25s" src="img/sp-g2.png" alt=""><img class="sp-b" style="animation-delay:1.4s" src="img/sp-g3.png" alt=""><img class="sp-b" style="animation-delay:1.55s" src="img/sp-g4.png" alt=""></div><div class="word"><b>FirstCue</b><span>WORSHIP</span></div><button class="skip" type="button" id="spSkip">Skip</button></div>
+<div id="splash" aria-hidden="true"><div id="spWave"></div><div class="stage" id="spStage"><svg class="" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path class="g0 g0" fill="#F2B33D" fill-rule="evenodd" d="M161.5 174.5L191.8 191.5L191.8 238.8L251.8 238.8L251.8 270.8L191.8 270.8L191.8 409.5L161 427.5L161 270.8L101 270.8L101 238.8L161 238.8Z"/><path class="gb g1" fill="#F2B33D" fill-rule="evenodd" d="M230.8 323L230.8 386L208 400L208 335Z"/><path class="gb g2" fill="#F2B33D" fill-rule="evenodd" d="M268.8 290L268.8 364L246 378L246 302Z"/><path class="gb g3" fill="#F2B33D" fill-rule="evenodd" d="M305.8 254L305.8 345L283 358L283 267Z"/><path class="gb g4" fill="#F2B33D" fill-rule="evenodd" d="M343.8 298L343.8 323L321 336L321 311Z"/><path class="tri" fill="#EEF3FA" fill-rule="evenodd" d="M86.0 287.0L84.0 289.0L84.0 421.8L85.0 427.8L89.3 437.7L97.2 445.5L110.0 450.8L118.8 450.8L130.7 446.5L143.7 438.5L145.8 435.8L144.8 424.8L145.8 289.0L143.8 287.0ZM89.3 73.2L86.2 79.5L84.0 89.0L84.0 221.8L85.2 223.5L144.8 223.0L145.8 220.8L144.8 150.0L147.8 147.8L318.7 246.2L321.0 249.0L321.5 291.5L351.2 275.2L357.7 273.2L359.0 275.0L359.8 313.7L421.7 278.5L427.5 271.7L431.8 259.8L431.8 251.0L427.5 239.2L417.7 229.3L122.3 60.2L115.8 59.0L106.5 60.2L95.2 66.3Z"/></svg></div><div class="word"><b id="spW1"></b><span id="spW2"></span></div><button class="skip" type="button" id="spSkip">Skip</button></div>
 <script>
 (function(){
   var de=document.documentElement,sp=document.getElementById('splash');
   if(!sp)return;
   if(!de.classList.contains('splash')){sp.remove();return}
   var done=false,tile;
+  (function(){try{
+    var st=document.getElementById('spStage'),q=function(x){return sp.querySelector(x)};
+    function A(el,kf,o){o.fill='forwards';return el.animate(kf,o)}
+    /* 1. big gold sound wave sweeps across the whole screen */
+    var wv=document.getElementById('spWave'),vw=innerWidth,vh=innerHeight,N=Math.max(28,Math.round(vw/20)),bars=[],cy=vh*.5-60;
+    var bw=Math.max(6,Math.min(14,vw/N*.55));
+    for(var i=0;i<N;i++){var d=document.createElement('i');d.style.left=(i+.5)*vw/N-bw/2+'px';d.style.width=bw+'px';d.style.height='100px';d.style.bottom='auto';d.style.top=cy-50+'px';wv.appendChild(d);bars.push(d)}
+    var T0=performance.now()+200,DUR=2100,rafOn=true;
+    (function frame(now){
+      if(!rafOn||done)return;
+      var p=(now-T0)/DUR;
+      if(p<0){requestAnimationFrame(frame);return}
+      if(p>1.15){wv.remove();rafOn=false;return}
+      var xc=(-.25+p*1.5)*vw,sig=vw*.2,fade=p<.82?1:Math.max(0,1-(p-.82)/.33);
+      for(var i=0;i<N;i++){var x=(i+.5)*vw/N,e=Math.exp(-Math.pow((x-xc)/sig,2)),
+        h=(0.18+0.82*Math.abs(Math.sin(i*.9+p*7)*.55+Math.sin(i*.37-p*4.5)*.45))*e;
+        var el=bars[i];el.style.opacity=(Math.min(1,e*1.4)*fade*.42).toFixed(3);el.style.transform='scaleY('+Math.max(.02,h*(vh*.0068)).toFixed(3)+')'}
+      requestAnimationFrame(frame)
+    })(T0);
+    /* 2. logo blocks stay behind as the wave passes */
+    ['g1','g2','g3','g4'].forEach(function(c,i){var el=q('.'+c),bb=el.getBBox();el.style.transformOrigin=(bb.x+bb.width/2)+'px '+(bb.y+bb.height)+'px';
+      A(el,[{opacity:0,transform:'scaleY(.05)'},{opacity:1,transform:'none'}],{duration:900,delay:1800+i*110,easing:'cubic-bezier(.22,.85,.3,1)'})});
+    /* 3. the cross joins them */
+    var X=q('.g0');X.style.transformOrigin='176.4px 301px';
+    var u=512/(st.getBoundingClientRect().width||240),S=0.72*Math.min(vw,vh)*u/254,
+      big='translate('+(256-176.4).toFixed(1)+'px,'+(256+60*u-301).toFixed(1)+'px) scale('+S.toFixed(2)+')';
+    A(X,[{opacity:0,transform:big+' scale(.92)',offset:0,easing:'cubic-bezier(.2,.7,.3,1)'},{opacity:1,transform:big,offset:.22},{opacity:1,transform:big,offset:.45,easing:'cubic-bezier(.7,0,.2,1)'},{opacity:1,transform:'none',offset:1}],{duration:2500,delay:500});
+    /* 4. play button drops in from behind the viewer onto everything */
+    var T=q('.tri');T.style.transformOrigin='257px 255px';
+    A(T,[{opacity:0,transform:'scale(4.5)',offset:0},{opacity:1,offset:.4},{opacity:1,transform:'scale(1)',offset:1}],{duration:1600,delay:2900,easing:'cubic-bezier(.16,.9,.28,1)'});
+    /* 5. words build at the bottom, letter by letter */
+    function build(id,txt,cls,delay,gap){var host=document.getElementById(id),k=0;
+      txt.split('').forEach(function(ch){var sp2=document.createElement('span');sp2.className=cls;sp2.textContent=ch===' '?'\u00a0':ch;sp2.style.display='inline-block';sp2.style.opacity=0;host.appendChild(sp2);
+        A(sp2,[{opacity:0,transform:'translateY(46px)'},{opacity:1,transform:'none'}],{duration:520,delay:delay+k*gap,easing:'cubic-bezier(.2,.9,.3,1.1)'});k++});}
+    var W=q('.word');W.style.opacity=1;
+    build('spW1','First','',3950,70);
+    var cue=document.createElement('i');cue.id='spCue';document.getElementById('spW1').appendChild(cue);build('spCue','Cue','',3950+5*70,70);
+    build('spW2','WORSHIP','l',3950+8*70,55);
+  }catch(e){setTimeout(function(){fly()},50)}})();
   function end(){if(done)return;done=true;try{sessionStorage.setItem('fc.splash','1')}catch(e){}
     de.classList.remove('splash','splash-go');if(tile)tile.style.visibility='';sp.remove()}
   function fly(){
@@ -336,21 +375,20 @@ html.splash-go body>*:not(#splash){opacity:1;transition:opacity 1s ease .15s}
     var st=document.getElementById('spStage');tile=document.querySelector('.logo-tile');
     if(!tile){end();return}
     tile.style.visibility='hidden';
-    var r=tile.getBoundingClientRect(),b=st.getBoundingClientRect(),k=(r.width-4)/b.width;
+    var r=tile.getBoundingClientRect(),b=st.getBoundingClientRect(),k=r.width/b.width;
     sp.classList.add('fly','fade');de.classList.add('splash-go');
-    st.style.borderRadius=(9/k)+'px';
-    st.style.transform='translate('+(r.left+2-b.left)+'px,'+(r.top+2-b.top)+'px) scale('+k+')';
     st.style.transformOrigin='0 0';
-    setTimeout(end,1250);
+    st.style.transform='translate('+(r.left-b.left)+'px,'+(r.top-b.top)+'px) scale('+k+')';
+    setTimeout(end,1300);
   }
-  var t=setTimeout(fly,3000);
+  var t=setTimeout(fly,6200);
   document.getElementById('spSkip').addEventListener('click',function(){clearTimeout(t);fly()});
   setTimeout(end,8000);
 })();
 </script>
 
 <header class="top"><div class="bar">
-  <a class="brand" href="#top"><img class="logo-tile" src="img/firstcue-mark.png" alt="" width="34" height="34"><span>First<span class="gold">Cue</span> Worship</span></a>
+  <a class="brand" href="#top"><svg class="logo-tile" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path class="tri" fill="#EEF3FA" fill-rule="evenodd" d="M86.0 287.0L84.0 289.0L84.0 421.8L85.0 427.8L89.3 437.7L97.2 445.5L110.0 450.8L118.8 450.8L130.7 446.5L143.7 438.5L145.8 435.8L144.8 424.8L145.8 289.0L143.8 287.0ZM89.3 73.2L86.2 79.5L84.0 89.0L84.0 221.8L85.2 223.5L144.8 223.0L145.8 220.8L144.8 150.0L147.8 147.8L318.7 246.2L321.0 249.0L321.5 291.5L351.2 275.2L357.7 273.2L359.0 275.0L359.8 313.7L421.7 278.5L427.5 271.7L431.8 259.8L431.8 251.0L427.5 239.2L417.7 229.3L122.3 60.2L115.8 59.0L106.5 60.2L95.2 66.3Z"/><path class="g0 g0" fill="#F2B33D" fill-rule="evenodd" d="M161.5 174.5L191.8 191.5L191.8 238.8L251.8 238.8L251.8 270.8L191.8 270.8L191.8 409.5L161 427.5L161 270.8L101 270.8L101 238.8L161 238.8Z"/><path class="gb g1" fill="#F2B33D" fill-rule="evenodd" d="M230.8 323L230.8 386L208 400L208 335Z"/><path class="gb g2" fill="#F2B33D" fill-rule="evenodd" d="M268.8 290L268.8 364L246 378L246 302Z"/><path class="gb g3" fill="#F2B33D" fill-rule="evenodd" d="M305.8 254L305.8 345L283 358L283 267Z"/><path class="gb g4" fill="#F2B33D" fill-rule="evenodd" d="M343.8 298L343.8 323L321 336L321 311Z"/></svg><span>First<span class="gold">Cue</span> Worship</span></a>
   <nav aria-label="Main"><a href="#slides">Slides</a><a href="#sound">Sound</a><a href="#trial">Free trial</a><a href="#roadmap">Next</a><a href="#contact">Contact</a></nav>
 </div></header>
 
