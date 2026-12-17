@@ -41,7 +41,7 @@ CHANGELOG
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/favicon-180.png">
 <script>document.documentElement.className='js'</script>
-<script>(function(){try{var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;var seen=false;try{seen=sessionStorage.getItem('fc.splash')==='1'}catch(e){}if(!r&&!seen&&!location.hash)document.documentElement.classList.add('splash')}catch(e){}})()</script>
+<script>(function(){try{var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;var seen=false;try{seen=false}catch(e){}if(!r&&!seen&&!location.hash)document.documentElement.classList.add('splash')}catch(e){}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -368,7 +368,7 @@ html.splash-go body>*:not(#splash){opacity:1;transition:opacity 1s ease .2s}
     var cue=document.createElement('i');cue.id='spCue';document.getElementById('spW1').appendChild(cue);build('spCue','Cue','',3950+5*70,70);
     build('spW2','WORSHIP','l',3950+8*70,55);
   }catch(e){setTimeout(function(){fly()},50)}})();
-  function end(){if(done)return;done=true;try{sessionStorage.setItem('fc.splash','1')}catch(e){}
+  function end(){if(done)return;done=true;
     de.classList.remove('splash','splash-go');if(tile)tile.style.visibility='';sp.remove()}
   function fly(){
     if(done)return;
