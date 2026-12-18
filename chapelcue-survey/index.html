@@ -23,12 +23,10 @@ label.q{display:block;font-weight:600;margin:16px 0 6px}
 input[type=text],input[type=email],select,textarea{width:100%;background:#121315;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit}
 textarea{min-height:96px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
-.stars{display:flex;gap:6px;flex-wrap:wrap}
+.stars{display:flex;gap:8px;flex-wrap:wrap}
 .stars label{cursor:pointer}
 .stars input{position:absolute;opacity:0}
-.stars span{display:block;min-width:46px;padding-left:8px!important;padding-right:8px!important;font-size:14px;text-align:center;padding:9px 0;border:1px solid var(--line);border-radius:10px;background:#121315;font-weight:600}
-.great span{border-color:var(--gold);color:var(--gold2);font-weight:800;letter-spacing:.04em}
-.great input:checked+span{box-shadow:0 0 0 3px rgba(240,199,90,.35)}
+.stars span{display:block;min-width:46px;text-align:center;padding:9px 0;border:1px solid var(--line);border-radius:10px;background:#121315;font-weight:600}
 .stars input:checked+span{background:var(--gold);color:#121315;border-color:var(--gold)}
 .stars input:focus-visible+span{outline:2px solid var(--gold2)}
 .scale{display:flex;justify-content:space-between;color:var(--mute);font-size:12px;margin-top:4px;max-width:300px}
@@ -57,7 +55,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:24px}
 </section>
 
 <section><h2>How did it go?</h2>
-<p class="hint" style="margin:0">Tap the one that fits best.</p>
+<p class="hint" style="margin:0">1 is poor, 5 is excellent.</p>
 <div id="ratings"></div>
 </section>
 
@@ -89,7 +87,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:24px}
 <script>
 const URL_="https://atsgfhkzhnzjzylwzmkv.supabase.co/functions/v1/chapelcue-feedback";
 const R=[["overall","Overall, how would you rate ChapelCue?"],["ease","How easy was it to use?"],["look","How did it look on the screen?"],["reliability","How reliable did it feel?"]];
-document.getElementById("ratings").innerHTML=R.map(([k,t])=>`<label class="q">${t}</label><div class="stars">${["Poor","Fair","Good","Very good","GREAT!"].map((w,i)=>`<label class="${i==4?"great":""}"><input type="radio" name="${k}" value="${i+1}"><span>${w}</span></label>`).join("")}</div>`).join("");
+document.getElementById("ratings").innerHTML=R.map(([k,t])=>`<label class="q">${t}</label><div class="stars">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="${k}" value="${n}"><span>${n}</span></label>`).join("")}</div>`).join("");
 const f=document.getElementById("f"),msg=document.getElementById("msg"),go=document.getElementById("go");
 f.addEventListener("submit",async e=>{
   e.preventDefault();msg.textContent="";
