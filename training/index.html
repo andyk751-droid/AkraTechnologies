@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..850&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
 :root{
   --navy:#0F1B2D; --navy-2:#1B2B44; --navy-line:#3B5277; --ink-soft:#4A5568; --ink-body:#2D3748;
@@ -457,5 +457,7 @@ footer a{color:var(--muted-on-dark)} footer a:hover{color:#fff}
   </div>
 </footer>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<link rel="stylesheet" href="../assets/pages.css">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var h=document.querySelector('.hero');h&&addEventListener('scroll',function(){h.style.setProperty('--y',(scrollY*.3)+'px')},{passive:true})}</script>
 </body>
 </html>

@@ -1,0 +1,10 @@
+/* Night look shared by the training and request pages */
+body h1,body h2{font-stretch:116%;letter-spacing:-.015em}
+.btn{border-radius:999px}
+.hero.dark,.sitebar{background:linear-gradient(#0A1220,#0F1B2D)}
+.hero.dark{position:relative;overflow:hidden;isolation:isolate}
+.hero.dark::before{content:"";position:absolute;left:0;right:0;top:-200px;bottom:0;z-index:-1;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 20px 30px,rgba(255,255,255,.7),transparent),radial-gradient(1px 1px at 140px 90px,rgba(255,255,255,.5),transparent),radial-gradient(1px 1px at 70px 170px,rgba(255,255,255,.4),transparent);background-size:220px 220px;transform:translate3d(0,var(--y,0),0)}
+.hero.dark::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 110' preserveAspectRatio='none'%3E%3Cpath fill='%231B2B44' d='M0 80C170 20 330 30 480 70S760 100 930 45s390-30 670 25v40H0Z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+.eyebrow{text-transform:none;letter-spacing:0;font-size:17px}
+.contact{background:#0A1220}
+.sitebar .b{font-stretch:112%}

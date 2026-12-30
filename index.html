@@ -22,160 +22,13 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..850&family=Source+Sans+3:wght@400;600&display=swap">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Akra Technologies LLC","url":"https://www.akratechnologies.com/","telephone":"+1-719-792-9018","email":"kray1075@hotmail.com","address":{"@type":"PostalAddress","addressLocality":"Hodgenville","addressRegion":"KY","addressCountry":"US"},"slogan":"Educate. Illuminate. Inspire.","logo":"https://www.akratechnologies.com/assets/owl-512.png","image":"https://www.akratechnologies.com/assets/og-image.png","founder":{"@type":"Person","name":"Andrew Krayenhagen"}}
 </script>
-<style>
-:root{
-  --navy:#0F1B2D; --navy-2:#1B2B44; --navy-line:#3B5277; --ink-soft:#4A5568; --ink-body:#2D3748;
-  --mist:#F3F5F9; --line:#E2E7EF; --muted-on-dark:#C9D3E3; --accent:#F2B33D; --accent-text:#8A5A00;
-  --display:'Archivo',system-ui,sans-serif; --body:'Source Sans 3',system-ui,sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--navy);font-family:var(--body);font-size:18px;line-height:1.55}
-a{color:var(--navy)} a:hover{color:#2B4570}
-img,svg{display:block}
-h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.1;margin:0}
-p{margin:0}
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-.section{padding:96px 0}
-.mist{background:var(--mist)}
-.dark{background:var(--navy);color:#fff}
-.eyebrow{font-weight:600;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text);margin-bottom:12px}
-.dark .eyebrow{color:var(--accent)}
-.h2{font-size:40px;margin-bottom:16px}
-.lede{max-width:640px;color:var(--ink-soft);margin-bottom:48px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:16px 26px;border-radius:8px;font-weight:600;font-size:18px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit}
-.btn-accent{background:var(--accent);color:var(--navy)} .btn-accent:hover{color:var(--navy);filter:brightness(1.06)}
-.btn-ghost{color:#fff;border-color:var(--navy-line)} .btn-ghost:hover{color:#fff;border-color:#fff}
-.btn-outline{color:var(--navy);border-color:var(--navy);justify-content:center} .btn-outline:hover{background:var(--navy);color:#fff}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
-.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
-.card{border:1px solid var(--line);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:12px;background:#fff}
-.card p.body{color:var(--ink-soft)}
-.tag{font-weight:600;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-text)}
-.skip{position:absolute;left:-9999px} .skip:focus{left:16px;top:16px;background:#fff;padding:8px 12px;z-index:10}
-
-/* header */
-.site-head{background:var(--navy);color:#fff;border-bottom:1px solid #22324A;position:sticky;top:0;z-index:5}
-.site-head .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
-.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
-.brand:hover{color:#fff}
-.brand-mark{width:48px;height:48px;border-radius:50%;background:var(--mist);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--accent)}
-.brand-mark img{width:40px;height:40px}
-.brand-name{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:.02em}
-.nav{display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-weight:600;font-size:16px}
-.nav a.plain{color:#fff;text-decoration:none} .nav a.plain:hover{color:var(--accent)}
-.nav .btn{padding:10px 16px;font-size:16px}
-
-/* hero */
-.hero .wrap{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:72px;padding-bottom:88px}
-.hero-copy{flex:1 1 520px;min-width:0}
-.hero h1{font-size:clamp(36px,5.5vw,56px);letter-spacing:-.01em;margin-bottom:24px}
-.hero .sub{font-size:20px;color:var(--muted-on-dark);max-width:580px;margin-bottom:16px}
-.hero .sub-strong{color:#fff}
-.hero .hl{color:var(--accent)}
-.who{list-style:none;margin:20px 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.who li{font-size:15px;font-weight:600;color:#fff;border:1px solid var(--navy-line);background:var(--navy-2);border-radius:999px;padding:6px 14px}
-.hero .sub-strong strong{color:var(--accent);font-weight:600}
-.offer{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:18px;color:#fff;max-width:580px}
-.offer li{display:flex;gap:12px;align-items:flex-start}
-.offer svg{flex:none;margin-top:4px;color:var(--accent)}
-.cred{font-size:16px;color:var(--muted-on-dark);margin-bottom:32px;max-width:580px;display:flex;gap:10px;align-items:flex-start}
-.cred svg{flex:none;margin-top:3px;color:var(--accent)}
-.cred strong{color:var(--accent);font-weight:600}
-.cta-row{display:flex;flex-wrap:wrap;gap:16px}
-.hero-art{flex:1 1 440px;min-width:0;display:flex;justify-content:center}
-.reel{position:relative;margin:0;width:100%;max-width:620px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0B1730;box-shadow:0 0 0 3px var(--accent),0 30px 60px rgba(0,0,0,.4)}
-.reel video{display:block;width:100%;height:100%;object-fit:cover}
-.owl-emblem{width:min(420px,100%);aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle at 50% 42%,#FFFFFF 0%,var(--mist) 62%,#DCE3EE 100%);box-shadow:0 0 0 6px rgba(242,179,61,.9),0 30px 60px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
-.owl-emblem img{width:82%;height:auto;margin-top:2%}
-
-/* proof strip */
-.proof{border-bottom:1px solid var(--line)}
-.proof .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;padding-top:28px;padding-bottom:28px;font-weight:600;font-size:17px}
-.proof-item{display:flex;align-items:center;gap:12px}
-.proof-big{font-family:var(--display);font-weight:800;font-size:30px}
-
-/* packages */
-.pkg{gap:16px}
-.pkg h3{font-size:24px}
-.price{font-family:var(--display);font-weight:800;font-size:34px}
-.pkg ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
-.pkg .btn{margin-top:auto}
-.pkg.featured{background:var(--navy);color:#fff;border-color:var(--navy)}
-.pkg.featured p.body{color:var(--muted-on-dark)}
-.badge{align-self:flex-start;background:var(--accent);color:var(--navy);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
-
-/* work */
-.work{padding:0;overflow:hidden;text-decoration:none;color:var(--navy);gap:0;transition:transform .15s ease,box-shadow .15s ease}
-a.work:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(15,27,45,.12);color:var(--navy)}
-.thumb{height:200px;display:flex;align-items:center;justify-content:center}
-.thumb-img{background:#E9EDF4;overflow:hidden}
-.thumb-img img,.thumb-img video{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
-.thumb.t1{background:linear-gradient(135deg,#2E5E4E,#183A30)}
-.thumb.t2{background:linear-gradient(135deg,#2B4570,#16253D)}
-.thumb.t3{background:linear-gradient(135deg,#8A5A00,#4D3300)}
-.thumb.t4{background:linear-gradient(135deg,#5B3F8C,#2E1F4D)}
-.work-body{padding:24px;display:flex;flex-direction:column;gap:8px}
-.work-body h3{font-size:22px}
-.go{font-weight:600}
-.free{font-size:15px;font-weight:600;color:#1E6B45;background:#E3F4EA;border-radius:999px;padding:4px 12px;align-self:flex-start}
-
-/* steps */
-.steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
-.steps li{display:flex;flex-direction:column;gap:10px}
-.step-num{font-family:var(--display);font-weight:800;font-size:44px;color:var(--accent-text)}
-.steps h3{font-size:22px}
-.steps p{color:var(--ink-soft)}
-
-/* about */
-.about .wrap{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
-.portrait{flex:1 1 300px;min-width:0;aspect-ratio:1/1;max-width:400px;border-radius:16px;background:radial-gradient(circle at 50% 42%,#FFFFFF 0%,var(--mist) 65%,#DCE3EE 100%);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.portrait img{width:100%;height:100%;object-fit:cover}
-.portrait img.portrait-owl{width:78%;height:auto;object-fit:contain}
-.portrait{box-shadow:0 0 0 4px var(--accent)}
-.monogram{font-family:var(--display);font-weight:800;font-size:120px;color:var(--accent)}
-.about-copy{flex:2 1 480px;min-width:0}
-.about-copy p{color:var(--ink-body);margin-bottom:16px}
-
-/* contact */
-.contact .wrap{display:flex;flex-wrap:wrap;gap:56px}
-.contact-copy{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:20px}
-.contact-copy h2{font-size:44px}
-.contact-copy .sub{color:var(--muted-on-dark);font-size:20px}
-.meet{display:flex;gap:10px;align-items:flex-start;color:#fff;font-weight:600;font-size:17px}
-.meet svg{flex:none;margin-top:3px;color:var(--accent)}
-.phone-big{color:#fff;text-decoration:none;font-family:var(--display);font-weight:800;font-size:28px} .phone-big:hover{color:var(--accent)}
-.email{color:var(--accent);font-weight:600;word-break:break-all} .email:hover{color:#fff}
-form{flex:1 1 420px;min-width:0;background:#fff;color:var(--navy);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:18px}
-.row{display:flex;flex-wrap:wrap;gap:16px}
-.field{display:flex;flex-direction:column;gap:6px}
-.row .field{flex:1 1 180px}
-label{font-weight:600;font-size:16px}
-input,select,textarea{font:inherit;padding:12px;border:1px solid #B8C3D6;border-radius:8px;min-height:44px;background:#fff;color:var(--navy);width:100%}
-input:focus,select:focus,textarea:focus{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--navy)}
-textarea{resize:vertical}
-.form-note{font-size:15px;color:var(--ink-soft)}
-
-footer{background:#0A1322;color:#9FB0CA;font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding-top:32px;padding-bottom:32px}
-footer a{color:var(--muted-on-dark)} footer a:hover{color:#fff}
-.motto{font-weight:600;letter-spacing:.08em}
-
-@media (max-width:640px){
-  .section{padding:64px 0}
-  .h2{font-size:32px}
-  .contact-copy h2{font-size:34px}
-  .nav{gap:16px}
-  .nav a.plain{display:none}
-  form{padding:24px}
-}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-head">
@@ -198,14 +51,28 @@ footer a{color:var(--muted-on-dark)} footer a:hover{color:#fff}
 </header>
 
 <main id="main">
-
-<section id="top" class="hero dark">
-  <div class="wrap">
-    <div class="hero-copy">
-      <p class="eyebrow">Veteran-owned · Hodgenville, Kentucky</p>
-      <h1>Training your team will <span class="hl">actually remember.</span></h1>
-      <p class="sub">New hire on Monday. Another one next month. Volunteers who never got the full story. And a community that still doesn't know what makes you special.</p>
-      <p class="sub sub-strong"><strong>Akra Technologies</strong> turns what you know into short videos and simple online lessons &mdash; so your team gets it right the first time, and your community sees why you're worth choosing.</p>
+<section id="top" class="night">
+  <div class="scene" aria-hidden="true">
+  <svg class="layer sky" data-speed="0.55" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice"><g fill="#fff"><circle cx="663" cy="154" r="2" opacity="0.8"/><circle cx="98" cy="74" r="1" opacity="0.5"/><circle cx="1193" cy="59" r="1" opacity="0.35"/><circle cx="176" cy="444" r="2" opacity="0.35"/><circle cx="492" cy="92" r="2" opacity="0.35"/><circle cx="1158" cy="126" r="1" opacity="0.8"/><circle cx="1284" cy="63" r="2" opacity="0.35"/><circle cx="452" cy="47" r="1" opacity="0.5"/><circle cx="858" cy="147" r="1" opacity="0.8"/><circle cx="631" cy="185" r="1" opacity="0.8"/><circle cx="1169" cy="192" r="1.5" opacity="0.35"/><circle cx="1121" cy="64" r="1" opacity="0.8"/><circle cx="421" cy="508" r="2" opacity="0.5"/><circle cx="953" cy="464" r="1.5" opacity="0.5"/><circle cx="508" cy="184" r="1" opacity="0.35"/><circle cx="1176" cy="307" r="2" opacity="0.5"/><circle cx="1493" cy="459" r="1.5" opacity="0.8"/><circle cx="149" cy="120" r="2" opacity="0.35"/><circle cx="1550" cy="350" r="1" opacity="0.5"/><circle cx="863" cy="40" r="1" opacity="0.8"/><circle cx="1173" cy="321" r="1.5" opacity="0.8"/><circle cx="717" cy="508" r="2" opacity="0.35"/><circle cx="191" cy="276" r="2" opacity="0.8"/><circle cx="1360" cy="66" r="1" opacity="0.8"/><circle cx="1436" cy="317" r="2" opacity="0.5"/><circle cx="1467" cy="395" r="1.5" opacity="0.35"/><circle cx="945" cy="363" r="1" opacity="0.8"/><circle cx="239" cy="505" r="1" opacity="0.35"/><circle cx="1573" cy="294" r="1" opacity="0.8"/><circle cx="507" cy="407" r="2" opacity="0.5"/><circle cx="165" cy="170" r="2" opacity="0.5"/><circle cx="1125" cy="284" r="1" opacity="0.5"/><circle cx="1126" cy="285" r="2" opacity="0.5"/><circle cx="1398" cy="389" r="1" opacity="0.35"/><circle cx="169" cy="180" r="1" opacity="0.35"/><circle cx="1348" cy="238" r="1" opacity="0.5"/><circle cx="1206" cy="186" r="1.5" opacity="0.5"/><circle cx="8" cy="149" r="2" opacity="0.8"/><circle cx="756" cy="326" r="1" opacity="0.8"/><circle cx="1055" cy="55" r="2" opacity="0.8"/><circle cx="1145" cy="401" r="2" opacity="0.5"/><circle cx="807" cy="106" r="2" opacity="0.8"/><circle cx="820" cy="63" r="1" opacity="0.35"/><circle cx="427" cy="451" r="1" opacity="0.35"/><circle cx="696" cy="53" r="1" opacity="0.35"/><circle cx="1160" cy="154" r="1" opacity="0.5"/><circle cx="1256" cy="26" r="1" opacity="0.35"/><circle cx="1257" cy="385" r="1" opacity="0.8"/><circle cx="516" cy="355" r="1.5" opacity="0.5"/><circle cx="251" cy="118" r="2" opacity="0.5"/><circle cx="983" cy="495" r="1.5" opacity="0.35"/><circle cx="295" cy="104" r="1.5" opacity="0.8"/><circle cx="542" cy="490" r="1" opacity="0.8"/><circle cx="47" cy="210" r="1.5" opacity="0.35"/><circle cx="1413" cy="27" r="1.5" opacity="0.8"/><circle cx="186" cy="267" r="1.5" opacity="0.35"/><circle cx="728" cy="228" r="1.5" opacity="0.8"/><circle cx="456" cy="199" r="1" opacity="0.5"/><circle cx="1515" cy="232" r="1" opacity="0.8"/><circle cx="1009" cy="364" r="1" opacity="0.35"/><circle cx="572" cy="483" r="1.5" opacity="0.35"/><circle cx="1418" cy="352" r="2" opacity="0.8"/><circle cx="715" cy="373" r="1" opacity="0.35"/><circle cx="209" cy="232" r="2" opacity="0.35"/><circle cx="691" cy="209" r="2" opacity="0.8"/><circle cx="1249" cy="1" r="2" opacity="0.8"/><circle cx="704" cy="86" r="1" opacity="0.5"/><circle cx="1457" cy="204" r="2" opacity="0.35"/><circle cx="888" cy="340" r="1" opacity="0.8"/><circle cx="810" cy="474" r="2" opacity="0.8"/><circle cx="173" cy="162" r="1" opacity="0.35"/><circle cx="56" cy="154" r="2" opacity="0.8"/><circle cx="299" cy="485" r="1.5" opacity="0.35"/><circle cx="1123" cy="134" r="1" opacity="0.35"/><circle cx="1487" cy="105" r="1" opacity="0.5"/><circle cx="398" cy="216" r="1" opacity="0.5"/><circle cx="435" cy="299" r="1" opacity="0.8"/><circle cx="667" cy="265" r="2" opacity="0.35"/><circle cx="124" cy="362" r="2" opacity="0.8"/><circle cx="1194" cy="430" r="1" opacity="0.8"/><circle cx="310" cy="19" r="2" opacity="0.35"/><circle cx="1246" cy="4" r="1" opacity="0.35"/><circle cx="289" cy="484" r="1" opacity="0.8"/><circle cx="126" cy="333" r="2" opacity="0.35"/><circle cx="1147" cy="58" r="1" opacity="0.35"/><circle cx="567" cy="43" r="1" opacity="0.8"/><circle cx="926" cy="28" r="1" opacity="0.5"/><circle cx="666" cy="517" r="1" opacity="0.8"/><circle cx="567" cy="463" r="2" opacity="0.8"/><circle cx="507" cy="265" r="1" opacity="0.5"/><circle cx="280" cy="426" r="1" opacity="0.5"/><circle cx="905" cy="323" r="1" opacity="0.8"/><circle cx="492" cy="438" r="1" opacity="0.35"/><circle cx="1371" cy="310" r="1" opacity="0.35"/><circle cx="1466" cy="374" r="1" opacity="0.5"/><circle cx="281" cy="478" r="1" opacity="0.8"/><circle cx="192" cy="407" r="2" opacity="0.35"/><circle cx="1367" cy="229" r="1" opacity="0.8"/><circle cx="883" cy="413" r="1.5" opacity="0.5"/><circle cx="400" cy="365" r="1.5" opacity="0.35"/><circle cx="1478" cy="374" r="1" opacity="0.5"/><circle cx="1134" cy="469" r="2" opacity="0.8"/><circle cx="37" cy="393" r="1.5" opacity="0.8"/><circle cx="1277" cy="302" r="1" opacity="0.35"/><circle cx="468" cy="107" r="1" opacity="0.5"/><circle cx="556" cy="40" r="1" opacity="0.5"/><circle cx="1547" cy="132" r="2" opacity="0.8"/><circle cx="529" cy="415" r="1" opacity="0.8"/><circle cx="1054" cy="506" r="1.5" opacity="0.35"/><circle cx="571" cy="58" r="1" opacity="0.5"/></g><circle cx="1330" cy="120" r="46" fill="#FBE3AE"/><circle cx="1350" cy="108" r="42" fill="#0F1B2D"/></svg>
+  <svg class="layer far" data-speed="0.32" viewBox="0 0 1600 300" preserveAspectRatio="none"><path fill="#1B2B44" d="M0 170C160 90 300 70 470 140S760 200 930 110s380-70 670 40v150H0Z"/></svg>
+  <svg class="layer mid" data-speed="0.18" viewBox="0 0 1600 260" preserveAspectRatio="none"><path fill="#13213A" d="M0 120c130-60 290-20 420 20s270-90 430-70 250 90 400 60 220-70 350-20v150H0Z"/></svg>
+  <svg class="layer town" data-speed="0.05" viewBox="0 -30 1600 370" preserveAspectRatio="xMidYMax slice"><g fill="#17263F"><path d="M20 300V130h30v-18h160v18h30v170Z"/><rect x="55" y="185" width="150" height="30" fill="#0A1220"/><text x="130.0" y="206" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="17" fill="#F2B33D">Shop</text><path class="win" data-o="0" d="M55 140h34v34h-34Z"/><path d="M72.0 140V174M55 158.7h34" stroke="#0A1220" stroke-width="3"/><path class="win" data-o="1" d="M113 140h34v34h-34Z"/><path d="M130.0 140V174M113 158.7h34" stroke="#0A1220" stroke-width="3"/><path class="win" data-o="2" d="M171 140h34v34h-34Z"/><path d="M188.0 140V174M171 158.7h34" stroke="#0A1220" stroke-width="3"/><path class="win" data-o="3" d="M45 228h70v62h-70Z"/><path d="M80.0 228V290M45 262.1h70" stroke="#0A1220" stroke-width="3"/><path class="win" data-o="4" d="M145 228h70v62h-70Z"/><path d="M180.0 228V290M145 262.1h70" stroke="#0A1220" stroke-width="3"/><path fill="#1D2F4C" d="M260 300V160h220v140Z"/><path fill="#8A5A00" d="M250 208h240l-12 26H262Z"/><rect x="300" y="170" width="140" height="30" fill="#0A1220"/><text x="370.0" y="191" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="17" fill="#F2B33D">Cafe</text><path class="win" data-o="5" d="M280 240h80v52h-80Z"/><path d="M320.0 240V292M280 268.6h80" stroke="#0A1220" stroke-width="3"/><path class="win" data-o="6" d="M380 240h80v52h-80Z"/><path d="M420.0 240V292M380 268.6h80" stroke="#0A1220" stroke-width="3"/><g transform="translate(560 0)"><path fill="#1D2F4C" d="M520 300V170l110-70 110 70v130Z"/><path d="M600 120V60l30-52 30 52v60l-30-19Z"/><path d="M630 8V-22M618 -10h24" stroke="#F2B33D" stroke-width="4"/><path class="win" data-o="7" d="M612 106V72.0A18.0 18.0 0 0 1 648 72.0V106Z"/><path d="M630.0 58V106M612 82.6h36" stroke="#0A1220" stroke-width="3"/><path class="win" data-o="8" d="M548 270V218.0A18.0 18.0 0 0 1 584 218.0V270Z"/><path d="M566.0 204V270M548 238.5h36" stroke="#0A1220" stroke-width="3"/><path class="win" data-o="9" d="M612 270V208.0A18.0 18.0 0 0 1 648 208.0V270Z"/><path d="M630.0 194V270M612 234.0h36" stroke="#0A1220" stroke-width="3"/><path class="win" data-o="10" d="M676 270V218.0A18.0 18.0 0 0 1 712 218.0V270Z"/><path d="M694.0 204V270M676 238.5h36" stroke="#0A1220" stroke-width="3"/></g><path d="M780 300V150h240v150Z"/><path fill="#1D2F4C" d="M766 154l134-60 134 60Z"/><rect x="815" y="165" width="170" height="30" fill="#0A1220"/><text x="900.0" y="186" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="17" fill="#F2B33D">Realty</text><path class="win" data-o="11" d="M805 210h52v44h-52Z"/><path d="M831.0 210V254M805 234.2h52" stroke="#0A1220" stroke-width="3"/><path class="win" data-o="12" d="M875 210h52v88h-52Z"/><path d="M901.0 210V298M875 258.4h52" stroke="#0A1220" stroke-width="3"/><path class="win" data-o="13" d="M945 210h52v44h-52Z"/><path d="M971.0 210V254M945 234.2h52" stroke="#0A1220" stroke-width="3"/><g transform="translate(-550 0)"><path fill="#1D2F4C" d="M1060 300V140h260v160Z"/><rect x="1105" y="152" width="170" height="30" fill="#0A1220"/><text x="1190.0" y="173" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="17" fill="#F2B33D">Community</text><path class="win" data-o="14" d="M1085 196h38v40h-38Z"/><path d="M1104.0 196V236M1085 218.0h38" stroke="#0A1220" stroke-width="3"/><path class="win" data-o="15" d="M1145 196h38v40h-38Z"/><path d="M1164.0 196V236M1145 218.0h38" stroke="#0A1220" stroke-width="3"/><path class="win" data-o="16" d="M1205 196h38v40h-38Z"/><path d="M1224.0 196V236M1205 218.0h38" stroke="#0A1220" stroke-width="3"/><path class="win" data-o="17" d="M1265 196h38v40h-38Z"/><path d="M1284.0 196V236M1265 218.0h38" stroke="#0A1220" stroke-width="3"/><path class="win" data-o="18" d="M1085 250h38v40h-38Z"/><path d="M1104.0 250V290M1085 272.0h38" stroke="#0A1220" stroke-width="3"/><path class="win" data-o="19" d="M1265 250h38v40h-38Z"/><path d="M1284.0 250V290M1265 272.0h38" stroke="#0A1220" stroke-width="3"/><path class="win" data-o="20" d="M1145 250h98v48h-98Z"/><path d="M1194.0 250V298M1145 276.4h98" stroke="#0A1220" stroke-width="3"/></g><path d="M1360 300V180l110-52 110 52v120Z"/><rect x="1400" y="192" width="140" height="30" fill="#0A1220"/><text x="1470.0" y="213" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="17" fill="#F2B33D">Builder</text><path class="win" data-o="21" d="M1385 240h56v46h-56Z"/><path d="M1413.0 240V286M1385 265.3h56" stroke="#0A1220" stroke-width="3"/><path class="win" data-o="22" d="M1500 240h56v46h-56Z"/><path d="M1528.0 240V286M1500 265.3h56" stroke="#0A1220" stroke-width="3"/></g><rect y="298" width="1600" height="42" fill="#0A1220"/></svg>
+  <img class="layer perch" data-speed="-0.12" src="assets/owl-pro.webp" alt="">
+</div>
+  <div class="wrap night-copy">
+    <h1>Training your team will actually remember.</h1>
+    <p class="sub sub-strong"><strong>Akra Technologies</strong> turns what you know into short videos and simple online lessons &mdash; so your team gets it right the first time, and your community sees why you're worth choosing.</p>
+    <div class="cta-row">
+        <a class="btn btn-accent" href="#contact">Get a free 20-minute game plan</a>
+        <a class="btn btn-ghost" href="#work">See our work</a>
+      </div>
+    <p class="local">Veteran-owned in Hodgenville, Kentucky</p>
+  </div>
+</section>
+<section class="intro" aria-label="What we do">
+  <div class="wrap split">
+    <div>
+      <p class="story">New hire on Monday. Another one next month. Volunteers who never got the full story. And a community that still doesn't know what makes you special.</p>
       <ul class="offer" aria-label="What Akra Technologies provides">
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Game-style onboarding &amp; training courses your staff can take on any phone</li>
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Promo, how-to &amp; event videos &mdash; including drone footage</li>
@@ -216,21 +83,14 @@ footer a{color:var(--muted-on-dark)} footer a:hover{color:#fff}
         <li>Restaurants</li><li>Shops</li><li>Contractors</li><li>Realty offices</li><li>Churches</li><li>Nonprofits</li>
       </ul>
       <p class="cred"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg><span>Built on 25+ years producing training and media for military and government organizations.<br><strong>Now working for Main Street.</strong></span></p>
-      <div class="cta-row">
-        <a class="btn btn-accent" href="#contact">Get a free 20-minute game plan</a>
-        <a class="btn btn-ghost" href="#work">See our work</a>
-      </div>
     </div>
-    <div class="hero-art">
-      <figure class="reel">
+    <div class="screen"><figure class="reel">
         <video id="reel" autoplay muted loop playsinline preload="auto" poster="assets/owl-story-poster.jpg" aria-label="Akra Technologies owl flying from a tree, through a library and over a small-town street, ending with Educate, Illuminate, Inspire">
           <source src="assets/owl-story.mp4" type="video/mp4">
         </video>
-      </figure>
-    </div>
+      </figure></div>
   </div>
 </section>
-
 <section class="proof mist" aria-label="Credentials">
   <div class="wrap">
     <div class="proof-item"><span class="proof-big">25+</span><span>years in multimedia &amp;<br>instructional design</span></div>
@@ -242,10 +102,9 @@ footer a{color:var(--muted-on-dark)} footer a:hover{color:#fff}
 
 <section id="services" class="section">
   <div class="wrap">
-    <p class="eyebrow">Educate · Illuminate · Inspire</p>
     <h2 class="h2">What we can do for you</h2>
     <p class="lede">One local team, start to finish. The same people plan it, shoot it, edit it and hand it over &mdash; no agencies, no runaround.</p>
-    <div class="grid3">
+    <div class="beams">
       <div class="card">
         <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 22h8M12 18v4"/><path d="M10 9l5 2-5 2z"/></svg>
         <p class="tag">Educate</p>
@@ -270,10 +129,9 @@ footer a{color:var(--muted-on-dark)} footer a:hover{color:#fff}
 
 <section id="ai" class="section" aria-labelledby="ai-h">
   <div class="wrap">
-    <p class="eyebrow">AI consulting &amp; training</p>
     <h2 id="ai-h" class="h2">Put AI to work as part of your staff.</h2>
     <p class="lede">For small businesses, realty offices, churches and nonprofits. Start with the tasks that eat your week, then learn to hand them off &mdash; with a person still checking the work.</p>
-    <div class="grid3">
+    <div class="beams">
       <div class="card">
         <p class="tag">Advise</p>
         <h3>AI consulting</h3>
@@ -294,9 +152,8 @@ footer a{color:var(--muted-on-dark)} footer a:hover{color:#fff}
   </div>
 </section>
 
-<section class="section dark" aria-label="Why we teach AI this way">
-  <div class="wrap" style="max-width:900px;text-align:center">
-    <p class="eyebrow">The big idea</p>
+<section class="section quote" aria-label="Why we teach AI this way">
+  <div class="moon" data-drift="1" aria-hidden="true"></div><div class="wrap" style="max-width:900px;text-align:center">
     <figure style="margin:0">
       <blockquote style="margin:0;font-family:var(--display);font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1.25;text-wrap:balance">&ldquo;&hellip;to augment humanity,<br>not to replace it.&rdquo;</blockquote>
       <figcaption style="margin-top:16px;color:var(--muted-on-dark);font-size:16px">Dr. Fei-Fei Li, Stanford University, on the most important use of AI (<a href="https://www.mckinsey.com/featured-insights/mckinsey-on-books/author-talks-dr-fei-fei-li-sees-worlds-of-possibilities-in-a-multidisciplinary-approach-to-ai" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">McKinsey interview</a>)</figcaption>
@@ -305,10 +162,84 @@ footer a{color:var(--muted-on-dark)} footer a:hover{color:#fff}
   </div>
 </section>
 
+<section id="work" class="section">
+  <div class="wrap">
+    <h2 class="h2">Recent work</h2>
+    <p class="lede">A few projects you can click on right now.</p>
+    <div class="grid4">
+      <a class="card work" href="demos/spot-the-scam/">
+        <div class="thumb t2" style="flex-direction:column;gap:10px;color:#fff;text-align:center;padding:16px"><span style="font-size:48px" aria-hidden="true">🚩</span><span style="font-family:var(--display);font-weight:800;font-size:26px">Spot the Scam</span><span style="font-size:15px;color:var(--muted-on-dark)">Safe or scam? 8 messages</span></div>
+        <div class="work-body">
+          <p class="tag">Business training game</p>
+          <h3>Spot the Scam</h3>
+          <p class="body">A 3-minute demo of the training games we build for businesses &mdash; teaching staff to catch phishing and payment scams.</p>
+          <p class="free">Free demo</p>
+          <p class="go">Play the demo</p>
+        </div>
+      </a>
+      <a class="card work" href="https://youtu.be/VOmQVfQxn8w" target="_blank" rel="noopener">
+        <div class="thumb thumb-img"><video autoplay muted loop playsinline preload="metadata" poster="assets/homeplace-poster.jpg" aria-label="Aerial drone footage of barns, a silo and fields at Homeplace on Green River"><source src="assets/homeplace-highlight.mp4" type="video/mp4"></video></div>
+        <div class="work-body">
+          <p class="tag">Nonprofit promo video</p>
+          <h3>Homeplace on Green River</h3>
+          <p class="body">On-location filming, aerial footage and custom animation to help a Kentucky nonprofit share its work in education and community.</p>
+          <p class="go">Watch the video</p>
+        </div>
+      </a>
+      <a class="card work" href="https://sites.google.com/view/sample-lesson-tax-xpress?usp=sharing" target="_blank" rel="noopener">
+        <div class="thumb thumb-img"><img src="assets/thumb-taxxpress.jpg" alt="Tax Xpress onboarding course: Front-Line Communication Essentials" width="800" height="532" loading="lazy"></div>
+        <div class="work-body">
+          <p class="tag">Interactive lesson</p>
+          <h3>Sample course: Tax Xpress</h3>
+          <p class="body">Try a short sample lesson the way your employees would see it.</p>
+          <p class="go">Take the lesson</p>
+        </div>
+      </a>
+      <a class="card work" href="https://andyk751-droid.github.io/Reading-Helper/space/" target="_blank" rel="noopener">
+        <div class="thumb thumb-img"><img src="assets/thumb-decode-space.jpg" alt="Decode Space Adventure: a player's rank and fuel bar, a Launch button, and missions shown as planets on a star map" width="800" height="587" loading="lazy" style="object-position:top"></div>
+        <div class="work-body">
+          <p class="tag">Web-based reading game</p>
+          <h3>Decode: Space Adventure</h3>
+          <p class="body">A reading game for kids that tests each player, then builds their practice around what they missed &mdash; with spoken instructions and instant feedback. Proof we build custom learning tools for any age, not just videos.</p>
+          <p class="free">Free to play &mdash; for now</p>
+          <p class="go">Try the app</p>
+        </div>
+      </a>
+      <a class="card work" href="https://andyk751-droid.github.io/Prompt-Quest/" target="_blank" rel="noopener">
+        <div class="thumb thumb-img"><img src="assets/thumb-promptquest.jpg" alt="Prompt Quest game home screen: Get AI to do exactly what you want, with Play now button" width="800" height="581" loading="lazy" style="object-position:left top"></div>
+        <div class="work-body">
+          <p class="tag">Web-based training game</p>
+          <h3>Prompt Quest</h3>
+          <p class="body">A hands-on game that teaches everyday people how to write better AI prompts — learning that feels like playing. All 10 worlds, including the Power User Pack, are included.</p>
+          <p class="free">Free to play</p>
+          <p class="go">Play now</p>
+        </div>
+      </a>
+      <a class="card work" href="/orbits-sky-lab/" target="_blank" rel="noopener">
+        <div class="thumb thumb-img"><img src="assets/orbits-sky-lab-card.jpg" alt="Orbit's Sky Lab: a gold and navy robot owl waving beside the title, with Planes, Machines, Physics and Space topic tags" width="800" height="450" loading="lazy" style="object-position:center"></div>
+        <div class="work-body">
+          <p class="tag">Web-based science game</p>
+          <h3>Orbit's Sky Lab</h3>
+          <p class="body">A science and engineering app for kids. Design a plane, test it in a wind tunnel, and learn the cockpit gauges and controls, with spoken explanations from Orbit the robot owl. Proof we build custom learning tools that teach real science.</p>
+          <p class="go">Play now</p>
+        </div>
+      </a>
+      <div class="card work">
+        <div class="thumb thumb-img"><video controls playsinline preload="none" style="object-fit:contain;background:#0F1B2D" poster="assets/chapelcue-poster.jpg?v=2" aria-label="ChapelCue ad: building worship slides with moving backgrounds and animated text"><source src="assets/chapelcue-ad.mp4?v=2" type="video/mp4"></video></div>
+        <div class="work-body">
+          <p class="tag">Software for churches</p>
+          <h3>ChapelCue</h3>
+          <p class="body">Worship slides made simple: built-in Bible, moving backgrounds, animated lyrics and a full-screen mode for any projector. Watch the 45-second tour.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section mist" aria-labelledby="pkg-h">
   <div class="wrap">
     <h2 id="pkg-h" class="h2">Reasonable prices any small business can work with.</h2>
-    <p class="lede">Fair, upfront pricing built for small business budgets. No hourly meter running, and you know the cost before we start. Need a custom app or something smaller? Just ask. <a href="training/">See our training games &rarr;</a></p>
+    <p class="lede">Fair, upfront pricing built for small business budgets. No hourly meter running, and you know the cost before we start. Need a custom app or something smaller? Just ask. <a href="training/">See our training games</a></p>
     <div class="grid3">
       <div class="card pkg">
         <h3>Local Spotlight Video</h3>
@@ -352,80 +283,6 @@ footer a{color:var(--muted-on-dark)} footer a:hover{color:#fff}
   </div>
 </section>
 
-<section id="work" class="section">
-  <div class="wrap">
-    <h2 class="h2">Recent work</h2>
-    <p class="lede">A few projects you can click on right now.</p>
-    <div class="grid4">
-      <a class="card work" href="demos/spot-the-scam/">
-        <div class="thumb t2" style="flex-direction:column;gap:10px;color:#fff;text-align:center;padding:16px"><span style="font-size:48px" aria-hidden="true">🚩</span><span style="font-family:var(--display);font-weight:800;font-size:26px">Spot the Scam</span><span style="font-size:15px;color:var(--muted-on-dark)">Safe or scam? 8 messages</span></div>
-        <div class="work-body">
-          <p class="tag">Business training game</p>
-          <h3>Spot the Scam</h3>
-          <p class="body">A 3-minute demo of the training games we build for businesses &mdash; teaching staff to catch phishing and payment scams.</p>
-          <p class="free">Free demo</p>
-          <p class="go">Play the demo →</p>
-        </div>
-      </a>
-      <a class="card work" href="https://youtu.be/VOmQVfQxn8w" target="_blank" rel="noopener">
-        <div class="thumb thumb-img"><video autoplay muted loop playsinline preload="metadata" poster="assets/homeplace-poster.jpg" aria-label="Aerial drone footage of barns, a silo and fields at Homeplace on Green River"><source src="assets/homeplace-highlight.mp4" type="video/mp4"></video></div>
-        <div class="work-body">
-          <p class="tag">Nonprofit promo video</p>
-          <h3>Homeplace on Green River</h3>
-          <p class="body">On-location filming, aerial footage and custom animation to help a Kentucky nonprofit share its work in education and community.</p>
-          <p class="go">Watch the video →</p>
-        </div>
-      </a>
-      <a class="card work" href="https://sites.google.com/view/sample-lesson-tax-xpress?usp=sharing" target="_blank" rel="noopener">
-        <div class="thumb thumb-img"><img src="assets/thumb-taxxpress.jpg" alt="Tax Xpress onboarding course: Front-Line Communication Essentials" width="800" height="532" loading="lazy"></div>
-        <div class="work-body">
-          <p class="tag">Interactive lesson</p>
-          <h3>Sample course: Tax Xpress</h3>
-          <p class="body">Try a short sample lesson the way your employees would see it.</p>
-          <p class="go">Take the lesson →</p>
-        </div>
-      </a>
-      <a class="card work" href="https://andyk751-droid.github.io/Reading-Helper/space/" target="_blank" rel="noopener">
-        <div class="thumb thumb-img"><img src="assets/thumb-decode-space.jpg" alt="Decode Space Adventure: a player's rank and fuel bar, a Launch button, and missions shown as planets on a star map" width="800" height="587" loading="lazy" style="object-position:top"></div>
-        <div class="work-body">
-          <p class="tag">Web-based reading game</p>
-          <h3>Decode: Space Adventure</h3>
-          <p class="body">A reading game for kids that tests each player, then builds their practice around what they missed &mdash; with spoken instructions and instant feedback. Proof we build custom learning tools for any age, not just videos.</p>
-          <p class="free">Free to play &mdash; for now</p>
-          <p class="go">Try the app →</p>
-        </div>
-      </a>
-      <a class="card work" href="https://andyk751-droid.github.io/Prompt-Quest/" target="_blank" rel="noopener">
-        <div class="thumb thumb-img"><img src="assets/thumb-promptquest.jpg" alt="Prompt Quest game home screen: Get AI to do exactly what you want, with Play now button" width="800" height="581" loading="lazy" style="object-position:left top"></div>
-        <div class="work-body">
-          <p class="tag">Web-based training game</p>
-          <h3>Prompt Quest</h3>
-          <p class="body">A hands-on game that teaches everyday people how to write better AI prompts — learning that feels like playing. All 10 worlds, including the Power User Pack, are included.</p>
-          <p class="free">Free to play</p>
-          <p class="go">Play now →</p>
-        </div>
-      </a>
-      <a class="card work" href="/orbits-sky-lab/" target="_blank" rel="noopener">
-        <div class="thumb thumb-img"><img src="assets/orbits-sky-lab-card.jpg" alt="Orbit's Sky Lab: a gold and navy robot owl waving beside the title, with Planes, Machines, Physics and Space topic tags" width="800" height="450" loading="lazy" style="object-position:center"></div>
-        <div class="work-body">
-          <p class="tag">Web-based science game</p>
-          <h3>Orbit's Sky Lab</h3>
-          <p class="body">A science and engineering app for kids. Design a plane, test it in a wind tunnel, and learn the cockpit gauges and controls, with spoken explanations from Orbit the robot owl. Proof we build custom learning tools that teach real science.</p>
-          <p class="go">Play now →</p>
-        </div>
-      </a>
-      <div class="card work">
-        <div class="thumb thumb-img"><video controls playsinline preload="none" style="object-fit:contain;background:#0F1B2D" poster="assets/chapelcue-poster.jpg?v=2" aria-label="ChapelCue ad: building worship slides with moving backgrounds and animated text"><source src="assets/chapelcue-ad.mp4?v=2" type="video/mp4"></video></div>
-        <div class="work-body">
-          <p class="tag">Software for churches</p>
-          <h3>ChapelCue</h3>
-          <p class="body">Worship slides made simple: built-in Bible, moving backgrounds, animated lyrics and a full-screen mode for any projector. Watch the 45-second tour.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="section mist" aria-labelledby="how-h">
   <div class="wrap">
     <h2 id="how-h" class="h2" style="margin-bottom:48px">How it works</h2>
@@ -440,9 +297,8 @@ footer a{color:var(--muted-on-dark)} footer a:hover{color:#fff}
 
 <section id="about" class="section about">
   <div class="wrap">
-    <div class="portrait"><img src="assets/owl-512.png" alt="Akra Technologies owl logo" width="512" height="512" class="portrait-owl"></div>
+    <div class="portrait"><img src="assets/owl-pro.webp" alt="Akra Technologies owl logo" width="512" height="512" class="portrait-owl"></div>
     <div class="about-copy">
-      <p class="eyebrow">About</p>
       <h2 class="h2" style="margin-bottom:20px">Real experience. Right here at home.</h2>
       <p>Akra Technologies is a veteran-owned company founded by Andrew Krayenhagen, who began his career in the U.S. Army as a Multimedia Illustrator. For more than 25 years he has produced training, graphics and video for military and government organizations, turning complicated processes into lessons people understand.</p>
       <p>Akra Technologies brings that same standard home to Hodgenville. If your business or nonprofit needs to explain something &mdash; to customers, new hires or volunteers &mdash; we'll help you tell it clearly and tell it well.</p>
@@ -485,11 +341,10 @@ footer a{color:var(--muted-on-dark)} footer a:hover{color:#fff}
 </section>
 
 </main>
-
 <footer>
   <div class="wrap">
-    <p>© <span id="yr">2026</span> Akra Technologies LLC · Veteran-owned small business</p>
-    <p class="motto">EDUCATE. ILLUMINATE. INSPIRE.</p>
+    <p>© <span id="yr">2026</span> Akra Technologies LLC, a veteran-owned small business</p>
+    <p class="motto">Educate. Illuminate. Inspire.</p>
     <a href="https://www.linkedin.com/in/andrew-krayenhagen-24bb3312" target="_blank" rel="noopener">LinkedIn</a>
   </div>
 </footer>
@@ -521,5 +376,6 @@ footer a{color:var(--muted-on-dark)} footer a:hover{color:#fff}
   });
 })();
 </script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
