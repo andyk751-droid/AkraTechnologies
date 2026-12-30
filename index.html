@@ -26,7 +26,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Akra Technologies LLC","url":"https://www.akratechnologies.com/","telephone":"+1-719-792-9018","email":"kray1075@hotmail.com","address":{"@type":"PostalAddress","addressLocality":"Hodgenville","addressRegion":"KY","addressCountry":"US"},"slogan":"Educate. Illuminate. Inspire.","logo":"https://www.akratechnologies.com/assets/owl-512.png","image":"https://www.akratechnologies.com/assets/og-image.png","founder":{"@type":"Person","name":"Andrew Krayenhagen"}}
 </script>
-<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/site.css?v=8">
 <link rel="stylesheet" href="assets/stack.css">
 </head>
 <body class="home stacked">
@@ -63,6 +63,7 @@
   <div class="layer town" data-speed="0.05"><img src="assets/town.webp?v=2" alt="" width="2172" height="341"></div>
   <img class="layer perch" data-speed="-0.12" src="assets/owl-pro.webp" alt="">
 </div>
+  <button type="button" id="moon-egg" class="layer moon-hit" data-speed="0.4" aria-label="Play a hidden game"></button>
   <div class="wrap night-copy">
     <h1>Teach your team. Tell your story. Put AI to work.</h1>
     <p class="sub sub-strong"><strong>Akra Technologies</strong> creates training, videos, games and practical AI help for small businesses, realty offices, churches and nonprofits.</p>
@@ -191,6 +192,13 @@
     <p style="margin:32px 0 0;color:var(--accent);font-size:clamp(20px,2.5vw,24px);font-weight:600;text-wrap:balance">You&rsquo;re not replacing your people. You&rsquo;re giving them a better tool, so they can do more, faster.</p>
   </div>
 </div></div></dialog>
+<dialog id="egg" class="egg" aria-labelledby="egg-title">
+  <div class="egg-bar"><h2 id="egg-title">Night Flight</h2><button type="button" class="egg-close">Close</button></div>
+  <canvas width="360" height="480" role="img" aria-label="Game: move the owl to catch falling stars"></canvas>
+  <p class="egg-note" aria-live="polite"></p>
+  <button type="button" class="btn btn-accent egg-again" hidden>Play again</button>
+</dialog>
+<script src="assets/egg.js" defer></script>
 <script src="assets/stack.js" defer></script>
 <script src="assets/site.js" defer></script>
 </body>

@@ -245,3 +245,16 @@ footer .motto{letter-spacing:0}
 .moon-art{left:auto;right:24px;top:20px}
 @media (min-width:901px){.perch{right:calc(clamp(76px,11vw,170px) + 56px)}}
 @media (max-width:700px){.moon-art{right:16px;top:12px}}
+/* Moon easter egg */
+.moon-hit{left:auto;right:24px;top:20px;width:clamp(76px,11vw,170px);aspect-ratio:1/1;z-index:2;border:0;padding:0;border-radius:50%;background:transparent;cursor:pointer}
+.moon-hit:hover,.moon-hit:focus-visible{box-shadow:0 0 38px 6px rgba(242,179,61,.45)}
+.moon-hit:focus-visible{outline:3px solid #F2B33D;outline-offset:4px}
+@media (max-width:700px){.moon-hit{right:16px;top:12px;width:68px}}
+dialog.egg{border:2px solid #F2B33D;border-radius:20px;padding:14px;background:#0F1B2D;color:#fff;width:min(392px,100% - 20px);max-height:calc(100svh - 20px);text-align:center}
+dialog.egg::backdrop{background:rgba(5,10,20,.78)}
+.egg-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.egg-bar h2{font-size:22px;margin:0;color:#fff}
+.egg-close{background:none;border:1px solid #6E7F9E;border-radius:999px;color:#fff;font:inherit;padding:6px 16px;cursor:pointer}
+.egg canvas{display:block;margin:0 auto;width:100%;max-width:calc((100svh - 240px) * .75);height:auto;border-radius:12px;background:linear-gradient(#0A1220,#1B2B44);touch-action:none;cursor:pointer}
+.egg-note{margin:10px 0 6px;font-size:16px}
+.egg .egg-again[hidden]{display:none}
