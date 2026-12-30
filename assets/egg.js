@@ -1,7 +1,8 @@
 /* Easter egg: tap the moon for "Night School", a short moon and owl quiz */
 (function(){
   var btn = document.getElementById('moon-egg'), d = document.getElementById('egg');
-  if (!btn || !d || !d.showModal) return;
+  if (!btn || !d) return;
+  if (!d.showModal) { btn.hidden = true; return; } /* very old browsers: no quiz */
   var step = d.querySelector('.egg-step'), q = d.querySelector('.egg-q'), list = d.querySelector('.egg-choices'),
       why = d.querySelector('.egg-why'), next = d.querySelector('.egg-next'),
       clip = d.querySelector('.egg-clip'), still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -15,6 +16,7 @@
     ['How does an owl look to the side?', ['It turns its whole head', 'It rolls its eyes', 'It has a third eye'], 'An owl\u2019s eyes are shaped like tubes and stay fixed in place, so the head does the moving.']
   ];
   var order, at, score;
+  clip.addEventListener('error', function(){ if (clip.getAttribute('src')) clip.hidden = true; }); /* can't play here: show the words only */
   function stopClip(){ clip.pause(); clip.hidden = true; clip.removeAttribute('src'); clip.load(); }
   /* one short animation per question, shown with the explanation so it gives nothing away */
   function playClip(item){

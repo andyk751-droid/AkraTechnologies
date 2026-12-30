@@ -44,8 +44,8 @@ p{margin:0}
 .btn-accent{background:var(--accent);color:var(--navy)} .btn-accent:hover{color:var(--navy);filter:brightness(1.06)}
 .btn-ghost{color:#fff;border-color:var(--navy-line)} .btn-ghost:hover{color:#fff;border-color:#fff}
 .btn-outline{color:var(--navy);border-color:var(--navy);justify-content:center} .btn-outline:hover{background:var(--navy);color:#fff}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
-.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:24px}
 .card{border:1px solid var(--line);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:12px;background:#fff}
 .card p.body{color:var(--ink-soft)}
 .tag{font-weight:600;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-text)}
@@ -118,7 +118,7 @@ a.work:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(15,27,45,.12
 .free{font-size:15px;font-weight:600;color:#1E6B45;background:#E3F4EA;border-radius:999px;padding:4px 12px;align-self:flex-start}
 
 /* steps */
-.steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:24px}
 .steps li{display:flex;flex-direction:column;gap:10px}
 .step-num{font-family:var(--display);font-weight:800;font-size:44px;color:var(--accent-text)}
 .steps h3{font-size:22px}
@@ -183,7 +183,7 @@ footer a{color:var(--muted-on-dark)} footer a:hover{color:#fff}
 .checks li{display:flex;gap:12px;align-items:flex-start}
 .checks svg{flex:none;margin-top:4px;color:var(--accent)}
 .why .card h3{font-size:22px}
-.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:24px}
 .topic{border:1px solid var(--line);border-radius:16px;padding:28px;background:#fff}
 .topic h3{font-size:22px;margin-bottom:12px;display:flex;gap:10px;align-items:center}
 .topic .em{font-size:26px}
@@ -457,7 +457,7 @@ footer a{color:var(--muted-on-dark)} footer a:hover{color:#fff}
   </div>
 </footer>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
-<link rel="stylesheet" href="../assets/pages.css">
+<link rel="stylesheet" href="../assets/pages.css?v=2">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var h=document.querySelector('.hero');h&&addEventListener('scroll',function(){h.style.setProperty('--y',(scrollY*.3)+'px')},{passive:true})}</script>
 </body>
 </html>
