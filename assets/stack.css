@@ -11,7 +11,7 @@ html{scroll-behavior:smooth}
 .s-story,.s-navy{background:var(--navy);color:#fff}
 .s-night{background:#0A1220;color:#fff}
 .stacked .s-story{padding-bottom:0!important}
-.s-story .split{margin:auto 0}
+.s-story .split{margin:auto}
 .s-story .story{margin:0 0 28px}
 .s-story .proof{margin-top:40px;width:100%}
 .s-story .reel{margin:0}
@@ -108,4 +108,21 @@ body:has(dialog[open]){overflow:hidden}
   .links.two{column-gap:16px}
   .links strong{font-size:16px}
   .stacked #services .names li{font-size:20px;padding:9px 0}
+}
+/* balance on wide screens */
+@media (min-width:901px){
+  .stacked #services>.wrap,.stacked #ai>.wrap{display:grid;grid-template-columns:5fr 6fr;column-gap:56px;align-content:center;align-items:start;justify-items:start}
+  .stacked #services>.wrap>*,.stacked #ai>.wrap>*{grid-column:1;min-width:0}
+  .stacked #services .h2,.stacked #ai .h2{grid-row:1}
+  .stacked #services .line,.stacked #ai .line{grid-row:2}
+  .stacked #services .btn,.stacked #ai .btn{grid-row:3}
+  .stacked #services .names,.stacked #ai .pull{grid-column:2;grid-row:1/span 3;align-self:center;justify-self:stretch;margin:0;width:100%;max-width:none}
+}
+.s-story .story-line{margin:-12px 0 28px;font-size:20px;line-height:1.5;color:var(--muted-on-dark);max-width:44ch}
+.stacked #services .names li span{display:block;margin-top:4px;font-family:'Source Sans 3',sans-serif;font-stretch:100%;font-weight:400;font-size:16px;line-height:1.4;opacity:.75}
+.stacked #services .names li{padding:11px 0}
+@media (max-width:640px){
+  .s-story .story-line{font-size:16px;margin:-8px 0 18px}
+  .stacked #services .names li{font-size:18px;padding:8px 0}
+  .stacked #services .names li span{font-size:14px}
 }
