@@ -306,3 +306,12 @@ dialog.egg::backdrop{background:rgba(5,10,20,.78)}
   .brand-name{font-size:14px;letter-spacing:0}
   .nav .btn{padding:8px 10px;font-size:14px}
 }
+/* the moon calls for a tap: breathing glow, a ring that ripples out, and a little rock */
+.moon-hit::before,.moon-hit::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none}
+.moon-hit::before{border:2px solid #FFD277;opacity:0;animation:moon-ring 3s ease-out infinite}
+.moon-hit::after{box-shadow:0 0 30px 10px rgba(255,210,119,.55);opacity:.25;animation:moon-glow 3s ease-in-out infinite}
+.moon-art img{animation:moon-rock 6s ease-in-out infinite}
+@keyframes moon-ring{0%{transform:scale(1);opacity:.95}70%,100%{transform:scale(1.6);opacity:0}}
+@keyframes moon-glow{0%,100%{opacity:.2}30%{opacity:1}}
+@keyframes moon-rock{0%,70%,100%{transform:none}75%{transform:rotate(-12deg) scale(1.08)}81%{transform:rotate(10deg) scale(1.08)}87%{transform:rotate(-6deg)}93%{transform:rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.moon-hit::before,.moon-hit::after,.moon-art img{animation:none}.moon-hit::after{opacity:.7}}

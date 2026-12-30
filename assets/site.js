@@ -6,10 +6,12 @@
   var order = wins.map(function(_, i){ return (i * 17) % wins.length; }), queued = false;
   function light(n){ wins.forEach(function(w, i){ w.classList.toggle('on', order[i] < n); }); }
   if (still) { light(wins.length); return; }
+  /* touch screens scroll faster than a script can move layers, so there the scene just scrolls with the page */
+  var touch = window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
   function move(){
     queued = false;
     var y = window.scrollY, h = window.innerHeight;
-    if (y < h * 1.5) layers.forEach(function(el){ el.style.setProperty('--y', (y * el.dataset.speed).toFixed(1) + 'px'); });
+    if (!touch && y < h * 1.5) layers.forEach(function(el){ el.style.setProperty('--y', (y * el.dataset.speed).toFixed(1) + 'px'); });
     light(Math.round(wins.length * Math.min(1, .3 + y / 320)));
     drift.forEach(function(el){
       var r = el.parentNode.getBoundingClientRect();

@@ -126,3 +126,8 @@ body:has(dialog[open]){overflow:hidden}
   .stacked #services .names li{font-size:18px;padding:8px 0}
   .stacked #services .names li span{font-size:14px}
 }
+/* phones, foldables and tablets: header scene scrolls normally so the town isn't covered right away */
+@media (max-width:900px), (pointer:coarse){
+  .stacked .night.screen-card{position:relative;top:auto!important}
+  .stacked #main{background:#0A1220}
+}
