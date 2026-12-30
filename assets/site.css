@@ -265,3 +265,6 @@ dialog.egg::backdrop{background:rgba(5,10,20,.78)}
 .egg-choices button.wrong{border-style:dashed;color:#B9C6DC}
 .egg-why{margin:14px 0 10px;font-size:16px;line-height:1.45}
 .egg .egg-next[hidden]{display:none}
+.egg-choices button[hidden]{display:none}
+.egg-clip{display:block;width:100%;max-width:calc(30svh * 16 / 9);height:auto;margin:12px auto 0;border-radius:12px;background:#0A1220}
+.egg-clip[hidden]{display:none}
