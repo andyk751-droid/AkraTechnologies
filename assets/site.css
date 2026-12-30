@@ -156,7 +156,8 @@ h1,h2{font-stretch:116%;letter-spacing:-.015em}
 .sky{top:0;height:75%}
 .far{bottom:150px;height:240px}
 .mid{bottom:90px;height:210px}
-.town{bottom:-2px;height:min(300px,23vw);min-height:230px}
+.town{bottom:0;padding-bottom:22px;background:linear-gradient(#0A1220,#0A1220) bottom/100% 24px no-repeat}
+.town img{display:block;width:min(100%,1180px);height:auto;margin:0 auto}
 .perch{left:auto;right:6%;width:min(250px,20vw);bottom:min(330px,33vw);filter:drop-shadow(0 0 34px rgba(242,179,61,.45))}
 .win{fill:#2A3F61;transition:fill .5s ease,filter .5s ease}
 .win.on{fill:#FFD277;filter:drop-shadow(0 0 7px rgba(242,179,61,.8))}
@@ -217,8 +218,8 @@ footer .motto{letter-spacing:0}
   .night .sub{font-size:17px}
   .night .btn{padding:11px 20px;font-size:16px}
   .night-copy{padding-top:32px}
-  .town{height:230px}
-  .perch{width:92px;right:4%;bottom:215px}
+  .town img{width:100%}
+  .perch{width:80px;right:4%;bottom:110px}
   .intro{padding:64px 0}
   .quote{padding:96px 0}
 }
