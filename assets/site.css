@@ -279,6 +279,20 @@ dialog.egg::backdrop{background:rgba(5,10,20,.78)}
 .town .car-sedan{--len:.076;animation-delay:-4s}
 .town .car-van{--len:.069;animation-delay:-33s}
 .town .car-pickup{--len:.069;animation-delay:-10s}
+/* Headlights: a translucent beam from each car's lamp, angled down to the road. --lx/--ly locate the lamp on the car art. */
+.town .car{--w:max(54px,calc(var(--tw) * var(--len)))}
+.town .car img{display:block}
+.town .car::after,.town .car::before{content:"";position:absolute;pointer-events:none}
+.town .car::after{width:calc(var(--w) * 1.35);height:calc(var(--w) * .38);bottom:calc(var(--w) * (var(--ly) - .27));clip-path:polygon(0 24%,100% 0,100% 100%,0 34%)}
+.town .car::before{z-index:1;width:calc(var(--w) * .2);height:calc(var(--w) * .2);border-radius:50%;bottom:calc(var(--w) * (var(--ly) - .1));background:radial-gradient(circle,rgba(255,244,200,.8),rgba(255,226,140,.25) 45%,transparent 70%)}
+.town .east::after{left:calc(var(--w) * var(--lx));background:linear-gradient(90deg,rgba(255,236,170,.55),rgba(255,236,170,.2) 45%,rgba(255,236,170,0))}
+.town .east::before{left:calc(var(--w) * (var(--lx) - .1))}
+.town .west::after{right:calc(100% - var(--w) * var(--lx));transform:scaleX(-1);background:linear-gradient(90deg,rgba(255,236,170,.55),rgba(255,236,170,.2) 45%,rgba(255,236,170,0))}
+.town .west::before{left:calc(var(--w) * (var(--lx) - .1))}
+.town .car-coupe{--lx:.905;--ly:.261}
+.town .car-sedan{--lx:.94;--ly:.223}
+.town .car-van{--lx:.04;--ly:.228}
+.town .car-pickup{--lx:.073;--ly:.198}
 @keyframes east{from{transform:translate3d(-100%,0,0)}to{transform:translate3d(100%,0,0)}}
 @keyframes west{from{transform:translate3d(100%,0,0)}to{transform:translate3d(-100%,0,0)}}
 @media (prefers-reduced-motion:reduce){.town .car{display:none}}
