@@ -1,66 +1,53 @@
-/* Easter egg: tap the moon to play "Night Flight" */
+/* Easter egg: tap the moon for "Night School", a short moon and owl quiz */
 (function(){
   var btn = document.getElementById('moon-egg'), d = document.getElementById('egg');
   if (!btn || !d || !d.showModal) return;
-  var cv = d.querySelector('canvas'), c = cv.getContext('2d'), note = d.querySelector('.egg-note'), again = d.querySelector('.egg-again');
-  var W = 360, H = 480, owl = new Image(); owl.src = 'assets/owl-pro.webp';
-  var x, aim, stars, score, left, last, spawn, raf = 0, keys = {};
-  function best(v){
-    try { if (v !== undefined) localStorage.setItem('akra-stars', v); return +localStorage.getItem('akra-stars') || 0; }
-    catch (e) { return v || 0; }
-  }
-  function star(sx, sy, r){
-    c.beginPath();
-    for (var i = 0; i < 10; i++) {
-      var a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .45 : r;
-      c.lineTo(sx + Math.cos(a) * q, sy + Math.sin(a) * q);
-    }
-    c.closePath(); c.fill();
-  }
-  function draw(){
-    c.clearRect(0, 0, W, H);
-    c.fillStyle = '#F2B33D'; c.shadowColor = '#F2B33D'; c.shadowBlur = 12;
-    stars.forEach(function(s){ star(s.x, s.y, 13); });
-    c.shadowBlur = 0;
-    var w = 78, h = owl.naturalWidth ? w * owl.naturalHeight / owl.naturalWidth : w;
-    if (owl.naturalWidth) c.drawImage(owl, x - w / 2, H - h - 10, w, h);
-    c.fillStyle = '#fff'; c.font = '700 18px Archivo, sans-serif';
-    c.textAlign = 'left'; c.fillText('Stars ' + score, 14, 28);
-    c.textAlign = 'right'; c.fillText(Math.ceil(left) + 's', W - 14, 28);
-  }
-  function tick(t){
-    var dt = Math.min(.05, (t - last) / 1000 || 0); last = t; left -= dt; spawn -= dt;
-    if (keys.ArrowLeft) aim -= 360 * dt;
-    if (keys.ArrowRight) aim += 360 * dt;
-    aim = Math.max(40, Math.min(W - 40, aim));
-    x += (aim - x) * Math.min(1, dt * 14);
-    if (spawn <= 0) { stars.push({x: 20 + Math.random() * (W - 40), y: -14, v: 120 + Math.random() * 80 + (30 - left) * 4}); spawn = .55; }
-    stars = stars.filter(function(s){
-      s.y += s.v * dt;
-      if (s.y > H - 100 && s.y < H - 30 && Math.abs(s.x - x) < 44) { score++; return false; }
-      return s.y < H + 20;
+  var step = d.querySelector('.egg-step'), q = d.querySelector('.egg-q'), list = d.querySelector('.egg-choices'),
+      why = d.querySelector('.egg-why'), next = d.querySelector('.egg-next');
+  /* the first answer in each list is the right one; the order is shuffled on screen */
+  var bank = [
+    ['Why does the moon shine?', ['It reflects sunlight', 'It makes its own light', 'It reflects light from the stars'], 'The moon has no light of its own. What we call moonlight is sunlight bouncing off its surface.'],
+    ['How far can an owl turn its head in either direction?', ['About 270 degrees', 'About 90 degrees', 'All the way around, 360 degrees'], 'That is three quarters of a full circle. Extra neck bones and special blood vessels make it possible.'],
+    ['Why do we always see the same side of the moon?', ['It spins once for each trip around Earth', 'It does not spin at all', 'The other side is always dark'], 'Its spin and its orbit take the same time. The far side still gets sunlight.'],
+    ['Why can many owls fly almost silently?', ['Soft, fringed feathers', 'They only glide and never flap', 'Their bones absorb sound'], 'Comb-like edges and a velvety surface on the feathers break up the rush of air.'],
+    ['About how long is it from one new moon to the next?', ['29 and a half days', '7 days', '365 days'], 'That cycle of phases is where the idea of a month comes from.'],
+    ['How does an owl look to the side?', ['It turns its whole head', 'It rolls its eyes', 'It has a third eye'], 'An owl\u2019s eyes are shaped like tubes and stay fixed in place, so the head does the moving.']
+  ];
+  var order, at, score;
+  function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function ask(){
+    var item = order[at];
+    step.textContent = 'Question ' + (at + 1) + ' of ' + order.length;
+    q.textContent = item[0]; why.textContent = ''; next.hidden = true; list.textContent = '';
+    shuffle(item[1]).forEach(function(text){
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = text;
+      b.addEventListener('click', function(){ answer(b, item); });
+      list.appendChild(b);
     });
-    if (left <= 0) { left = 0; draw(); return over(); }
-    draw(); raf = requestAnimationFrame(tick);
+    q.focus();
   }
-  function over(){
-    var was = best(), top = Math.max(was, score); if (score > was) best(score);
-    note.textContent = 'You caught ' + score + (score === 1 ? ' star' : ' stars') + '. Best: ' + top + '. Educate. Illuminate. Inspire.';
-    again.hidden = false; again.focus();
+  function answer(picked, item){
+    var right = picked.textContent === item[1][0]; if (right) score++;
+    Array.prototype.forEach.call(list.children, function(b){
+      b.disabled = true;
+      if (b.textContent === item[1][0]) { b.className = 'right'; b.textContent += ' \u2713'; }
+    });
+    if (!right) { picked.className = 'wrong'; picked.textContent += ' \u2717'; }
+    why.textContent = (right ? 'Correct. ' : 'Not quite. ') + item[2];
+    next.textContent = at === order.length - 1 ? 'See your score' : 'Next question';
+    next.hidden = false; next.focus();
   }
-  function start(){
-    cancelAnimationFrame(raf);
-    x = aim = W / 2; stars = []; score = 0; left = 30; spawn = .3; last = performance.now(); keys = {};
-    note.textContent = 'Catch the falling stars. Drag, or use the arrow keys.'; again.hidden = true;
-    raf = requestAnimationFrame(tick);
+  function done(){
+    step.textContent = 'Class dismissed';
+    q.textContent = 'You got ' + score + ' of ' + order.length + '.';
+    list.textContent = ''; why.textContent = 'Educate. Illuminate. Inspire.';
+    next.textContent = 'Play again'; q.focus();
   }
-  function point(e){ var r = cv.getBoundingClientRect(); aim = (e.clientX - r.left) * W / r.width; }
-  cv.addEventListener('pointerdown', point);
-  cv.addEventListener('pointermove', point);
-  d.addEventListener('keydown', function(e){ if (/^Arrow(Left|Right)$/.test(e.key)) { keys[e.key] = true; e.preventDefault(); } });
-  d.addEventListener('keyup', function(e){ keys[e.key] = false; });
+  function start(){ order = shuffle(bank); at = 0; score = 0; ask(); }
+  next.addEventListener('click', function(){
+    if (at === order.length) return start();
+    at++; if (at === order.length) done(); else ask();
+  });
   btn.addEventListener('click', function(){ d.showModal(); start(); });
-  again.addEventListener('click', start);
   d.addEventListener('click', function(e){ if (e.target === d || e.target.closest('.egg-close')) d.close(); });
-  d.addEventListener('close', function(){ cancelAnimationFrame(raf); });
 })();

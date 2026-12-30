@@ -26,7 +26,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Akra Technologies LLC","url":"https://www.akratechnologies.com/","telephone":"+1-719-792-9018","email":"kray1075@hotmail.com","address":{"@type":"PostalAddress","addressLocality":"Hodgenville","addressRegion":"KY","addressCountry":"US"},"slogan":"Educate. Illuminate. Inspire.","logo":"https://www.akratechnologies.com/assets/owl-512.png","image":"https://www.akratechnologies.com/assets/og-image.png","founder":{"@type":"Person","name":"Andrew Krayenhagen"}}
 </script>
-<link rel="stylesheet" href="assets/site.css?v=8">
+<link rel="stylesheet" href="assets/site.css?v=9">
 <link rel="stylesheet" href="assets/stack.css">
 </head>
 <body class="home stacked">
@@ -63,7 +63,7 @@
   <div class="layer town" data-speed="0.05"><img src="assets/town.webp?v=2" alt="" width="2172" height="341"></div>
   <img class="layer perch" data-speed="-0.12" src="assets/owl-pro.webp" alt="">
 </div>
-  <button type="button" id="moon-egg" class="layer moon-hit" data-speed="0.4" aria-label="Play a hidden game"></button>
+  <button type="button" id="moon-egg" class="layer moon-hit" data-speed="0.4" aria-label="Open a hidden moon and owl quiz"></button>
   <div class="wrap night-copy">
     <h1>Teach your team. Tell your story. Put AI to work.</h1>
     <p class="sub sub-strong"><strong>Akra Technologies</strong> creates training, videos, games and practical AI help for small businesses, realty offices, churches and nonprofits.</p>
@@ -193,12 +193,14 @@
   </div>
 </div></div></dialog>
 <dialog id="egg" class="egg" aria-labelledby="egg-title">
-  <div class="egg-bar"><h2 id="egg-title">Night Flight</h2><button type="button" class="egg-close">Close</button></div>
-  <canvas width="360" height="480" role="img" aria-label="Game: move the owl to catch falling stars"></canvas>
-  <p class="egg-note" aria-live="polite"></p>
-  <button type="button" class="btn btn-accent egg-again" hidden>Play again</button>
+  <div class="egg-bar"><h2 id="egg-title">Night School</h2><button type="button" class="egg-close">Close</button></div>
+  <p class="egg-step"></p>
+  <h3 class="egg-q" tabindex="-1"></h3>
+  <div class="egg-choices"></div>
+  <p class="egg-why" aria-live="polite"></p>
+  <button type="button" class="btn btn-accent egg-next" hidden>Next question</button>
 </dialog>
-<script src="assets/egg.js" defer></script>
+<script src="assets/egg.js?v=2" defer></script>
 <script src="assets/stack.js" defer></script>
 <script src="assets/site.js" defer></script>
 </body>

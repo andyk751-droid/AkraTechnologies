@@ -255,6 +255,13 @@ dialog.egg::backdrop{background:rgba(5,10,20,.78)}
 .egg-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .egg-bar h2{font-size:22px;margin:0;color:#fff}
 .egg-close{background:none;border:1px solid #6E7F9E;border-radius:999px;color:#fff;font:inherit;padding:6px 16px;cursor:pointer}
-.egg canvas{display:block;margin:0 auto;width:100%;max-width:calc((100svh - 240px) * .75);height:auto;border-radius:12px;background:linear-gradient(#0A1220,#1B2B44);touch-action:none;cursor:pointer}
-.egg-note{margin:10px 0 6px;font-size:16px}
-.egg .egg-again[hidden]{display:none}
+.egg-step{margin:0;color:#B9C6DC;font-size:15px}
+.egg-q{font-size:21px;line-height:1.25;margin:6px 0 14px;color:#fff}
+.egg-choices{display:grid;gap:10px}
+.egg-choices button{font:inherit;font-size:16px;color:#fff;background:#1B2B44;border:1px solid #4A5C7E;border-radius:12px;padding:12px 14px;cursor:pointer}
+.egg-choices button:hover:enabled{border-color:#F2B33D}
+.egg-choices button:disabled{cursor:default}
+.egg-choices button.right{background:#F2B33D;border-color:#F2B33D;color:#0F1B2D;font-weight:600}
+.egg-choices button.wrong{border-style:dashed;color:#B9C6DC}
+.egg-why{margin:14px 0 10px;font-size:16px;line-height:1.45}
+.egg .egg-next[hidden]{display:none}
