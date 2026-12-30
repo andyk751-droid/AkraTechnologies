@@ -226,3 +226,13 @@ footer .motto{letter-spacing:0}
 .proof{border-bottom:0;background:var(--accent)}
 .proof .wrap{color:var(--navy)}
 .quote .wrap{max-width:1120px!important}
+
+/* Header moon and drifting clouds */
+.moon-art{left:62%;top:5%;width:clamp(76px,11vw,170px)}
+.moon-art img{display:block;width:100%;height:auto;filter:drop-shadow(-8px 0 26px rgba(242,179,61,.4))}
+.clouds{position:absolute;left:0;top:0;height:58%;width:calc(100% + 1600px);background-repeat:repeat-x;background-size:1600px 100%;animation:drift linear infinite;will-change:transform}
+.clouds-far{background-image:url(clouds-far.webp);animation-duration:95s;opacity:.75}
+.clouds-near{background-image:url(clouds-near.webp);animation-duration:55s;top:4%;opacity:.6}
+@keyframes drift{from{transform:translate3d(-1600px,0,0)}to{transform:translate3d(0,0,0)}}
+@media (max-width:700px){.moon-art{left:auto;right:7%;top:2%;width:68px}}
+@media (prefers-reduced-motion:reduce){.clouds{animation:none}}
