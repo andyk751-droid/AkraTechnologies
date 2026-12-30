@@ -37,6 +37,9 @@
   if (reel && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { reel.removeAttribute('autoplay'); reel.pause(); }
   /* old links that carried a form choice now go to the form page */
   if (/[?&]need=/.test(location.search)) location.replace('contact/' + location.search);
+  /* old section links now have their own pages */
+  var moved = {'#work': 'examples/', '#prices': 'prices/'}[location.hash];
+  if (moved) location.replace(moved);
   window.addEventListener('resize', size);
   window.addEventListener('load', function(){ size(); if (location.hash) go(location.hash.slice(1)); });
   if (window.ResizeObserver) { var ro = new ResizeObserver(size); cards.forEach(function(c){ ro.observe(c); }); }
