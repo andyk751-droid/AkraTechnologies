@@ -236,3 +236,8 @@ footer .motto{letter-spacing:0}
 @keyframes drift{from{transform:translate3d(-1600px,0,0)}to{transform:translate3d(0,0,0)}}
 @media (max-width:700px){.moon-art{left:auto;right:7%;top:2%;width:68px}}
 @media (prefers-reduced-motion:reduce){.clouds{animation:none}}
+
+/* Header hills: always edge to edge */
+.hills{bottom:-2px;height:clamp(300px,56%,520px)}
+.hills img{display:block;width:100%;height:100%;object-fit:fill}
+@media (max-width:900px){.hills{height:300px}.hills img{object-fit:cover;object-position:62% bottom}}
