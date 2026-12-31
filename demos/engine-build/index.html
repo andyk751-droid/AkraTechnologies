@@ -1,0 +1,930 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Build, inspect, and start a V6 engine in an interactive 3D workshop."><title>Engine Build | V6 Workshop</title><style>
+:root{color-scheme:dark;--bg:#0b1117;--panel:#131d26;--edge:#2a3a47;--accent:#c5f769;--muted:#a4b6c2}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eef5fa;font:16px/1.5 system-ui,sans-serif}button,select{font:inherit;color:inherit;background:#192631;border:1px solid #405364;border-radius:8px;padding:.55rem .8rem;cursor:pointer}button:hover,button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}button:disabled{opacity:.48;cursor:default}button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.wrap{max-width:1400px;margin:auto;padding:20px 28px 32px}header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:4px 0 20px;border-bottom:1px solid var(--edge)}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.04em}.logo{display:grid;place-items:center;background:var(--accent);color:#17210b;width:40px;height:40px;border-radius:8px;font-weight:950}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:22px 0 16px}.eyebrow{color:var(--accent);font-size:14px;letter-spacing:.13em;font-weight:750;text-transform:uppercase}h1,h2,p{margin:0}h1{font-size:clamp(32px,5vw,57px);line-height:1.05;letter-spacing:-.055em;margin:4px 0 7px}h2{font-size:23px;letter-spacing:-.03em}.muted{color:var(--muted)}.progress{min-width:165px;font-variant-numeric:tabular-nums}progress{display:block;width:100%;height:8px;margin-top:7px;accent-color:var(--accent)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 325px;gap:15px}.bay,.side,.tray,.reference{border:1px solid var(--edge);border-radius:13px;background:var(--panel);overflow:hidden}.bay{position:relative;min-height:440px;background:radial-gradient(ellipse at 50% 36%,#283e4b,#0c151d 76%)}canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.bay label{position:absolute;top:15px;left:16px;background:#0d1922d9;border:1px solid var(--edge);padding:4px 9px;border-radius:5px;pointer-events:none}.viewtools{position:absolute;bottom:13px;left:13px;right:13px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.viewtools span{margin-left:auto;font-size:14px;color:#d3dfe6}.side{padding:18px;display:flex;flex-direction:column;gap:12px}.side p{min-height:52px}.feedback{padding:10px 12px;border-left:3px solid var(--accent);background:#0d161e;border-radius:4px;min-height:66px}.primary{background:var(--accent);border-color:var(--accent);color:#16200d;font-weight:850}.primary:hover{color:#16200d;background:#defaa7}.reference{margin-top:auto;display:grid;grid-template-columns:65px 1fr;padding:0;text-align:left;align-items:center;gap:10px}.reference img{width:65px;height:60px;object-fit:cover}.tray{padding:14px 16px;margin-top:15px}.tray h2{margin-bottom:10px}.parts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.part{display:flex;text-align:left;align-items:center;gap:9px;min-height:56px}.part i{display:block;width:11px;height:11px;flex:none;border-radius:3px;background:var(--part)}.part small{display:block;color:var(--muted)}dialog{width:min(740px,94vw);color:inherit;background:var(--panel);border:1px solid var(--edge);border-radius:13px;padding:16px}dialog::backdrop{background:#000b}.dialog-top,.gallery-nav{display:flex;justify-content:space-between;gap:10px;align-items:center}.gallery-img{display:block;width:100%;height:min(58vh,530px);object-fit:contain;background:#0b1117;margin:12px 0;border-radius:8px}.help p{margin:12px 0} @media(max-width:780px){.wrap{padding:12px}.layout{grid-template-columns:1fr}.bay{min-height:370px}.parts{grid-template-columns:repeat(2,1fr)}.progress{min-width:100px}.viewtools span{display:none}}@media(max-width:430px){.intro{align-items:start;flex-direction:column;gap:8px}.progress{width:100%}.bay{min-height:310px}header{align-items:start}.toolbar button{padding:.4rem}.brand{font-size:14px}}
+[hidden]{display:none!important}.side p.why{min-height:0;color:#dfe8ed;border-left:2px solid #59737f;padding-left:10px}.side p{min-height:0}.side{gap:9px}.diagnostic-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.diagnostic-grid h3{margin:.7em 0 .4em}.diagnostic-grid select{max-width:100%;margin:4px 0 8px}.diagnostic-grid ul{padding-left:20px}#diagnostics>p,#diagnostics>.toolbar{margin-top:10px}#fault{margin:.6em 0}#fix{display:block}#feedback{min-height:52px}@media(max-width:600px){.diagnostic-grid{grid-template-columns:1fr}} #hardware p{min-height:0;margin:.2rem 0}#addHardware{display:block;margin-top:.5rem}#hardware small{display:block}#inventory{width:min(1050px,90vw)}.inventory-scroll{overflow:auto;max-height:64vh}#inventory table{border-collapse:collapse;width:100%;text-align:left;font-size:.95rem}#inventory th,#inventory td{padding:.55rem .65rem;border-bottom:1px solid #365060;vertical-align:top}#inventory thead{position:sticky;top:0;background:#1d303b}.current-part{background:#31472f}</style></head><body><div class="wrap">
+<header><div class="brand"><div class="logo">V6</div> ENGINE BUILD</div><div class="toolbar"><a href="../../examples/" style="color:#c5f769;align-self:center">Back to Akra Technologies</a><button id="openInventory">Parts checklist</button><button id="showSources">Assembly references</button><button id="help">How to play</button><button id="reset">Restart</button></div></header>
+<div class="intro"><div><div class="eyebrow">V6 Workshop</div><h1>Build a V6 engine</h1><p class="muted">Build each part, start the engine, and track down faults.</p></div><div class="progress"><strong id="count">0 installed</strong><progress id="progress" max="1" value="0" aria-label="Assembly progress"></progress></div></div>
+<main><div class="layout"><section class="bay" aria-label="Engine assembly viewport"><canvas id="scene" aria-label="Rotatable 3D engine model"></canvas><label class="eyebrow" id="viewLabel">Assembly view</label><div class="viewtools"><button id="left" aria-label="Rotate left">↶</button><button id="right" aria-label="Rotate right">↷</button><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="view" aria-pressed="false">Cutaway</button><span>Drag to orbit · scroll to zoom</span></div></section>
+<section class="side"><div class="eyebrow" id="step">Step 1</div><h2 id="mission">Start with the foundation</h2><p id="description" class="muted"></p><p id="partWhy" class="why"></p><div id="feedback" class="feedback" role="status"></div><aside id="hardware" class="feedback" aria-label="Tools and hardware" hidden><strong>Tools &amp; hardware</strong><p id="toolSize"></p><p id="fastenerSize"></p><small id="hardwareNote" class="muted">Training model sizes</small><button id="addHardware" hidden>Add hardware</button></aside><button id="install" class="primary" disabled>Fit selected part</button><div class="toolbar"><button id="hint">Show hint</button><button id="inspect">Inspect part</button></div><button id="diagnose" hidden>Open diagnostic bay</button><button class="reference" id="references" style="display:none"><img src="" alt=""><span><strong>Reference gallery</strong><br><small class="muted">Renders, cutaways, wireframes</small></span></button></section></div>
+<section class="tray"><h2>Parts tray</h2><div id="parts" class="parts"></div></section></main></div>
+<dialog id="gallery" aria-labelledby="galleryTitle"><div class="dialog-top"><h2 id="galleryTitle">Reference gallery</h2><button id="closeGallery" type="button" autofocus>Close</button></div><img class="gallery-img" id="galleryImg" alt=""><div class="gallery-nav"><button id="prev">Previous</button><span id="caption"></span><button id="next">Next</button></div></dialog>
+<dialog id="instructions" class="help"><div class="dialog-top"><h2>How to play</h2><form method="dialog"><button>Close</button></form></div><p>Read the workshop clue and pick a part from the tray. Click the glowing target on the engine or use <strong>Fit selected part</strong>.</p><p>Drag to rotate the model. Use the scroll wheel or + and − to zoom. If you get stuck, ask for a hint or use Inspect part.</p><p>Fit each part, then add its hardware when prompted. The next step opens when both are seated. You can rotate the view during installation. Read why each part goes where it does, and use Inspect part for a closer look. Once you start the engine, open the diagnostic bay to test and repair simulated faults.</p></dialog>
+<dialog id="diagnostics" aria-labelledby="diagTitle">
+<div class="dialog-top"><h2 id="diagTitle">Diagnostic bay</h2><form method="dialog"><button>Close</button></form></div>
+<p class="muted">Simulated readings for this training engine.</p>
+<label for="fault">Case</label> <select id="fault"><option value="0">Cylinder 3 misfire</option><option value="1">Weak cylinder 5</option><option value="2">Rough running after timing work</option><option value="3">Oil warning</option></select>
+<p id="symptom" class="feedback"></p>
+<div class="diagnostic-grid"><div><h3>1. Run a test</h3><div id="tests" class="toolbar"></div><ul id="evidence"></ul></div>
+<div><h3>2. Choose a repair</h3><label for="repair">Repair to try</label><select id="repair"></select><button id="fix">Apply repair</button><h3>3. Verify the fix</h3><p>Repeat the test that found the fault.</p></div></div>
+<p id="diagFeedback" class="feedback" role="status"></p><div class="toolbar"><button id="diagHint">Get a hint</button><button id="resetCase">Restart case</button></div>
+</dialog><dialog id="inventory" aria-labelledby="inventoryTitle"><div class="dialog-top"><h2 id="inventoryTitle">Parts checklist</h2><form method="dialog"><button>Close</button></form></div><p>All 88 placements and their hardware, in build order. This workshop uses a timing belt and three sprockets.</p><div class="inventory-scroll"><table><thead><tr><th>Step</th><th>Part and location</th><th>Included pieces</th><th>Separate hardware</th><th>Status</th></tr></thead><tbody id="inventoryRows"></tbody></table></div></dialog><dialog id="sequenceSources" aria-labelledby="sourceTitle"><div class="dialog-top"><h2 id="sourceTitle">Assembly references</h2><form method="dialog"><button>Close</button></form></div><p>The workshop models a simplified belt-driven V6 with a single oil pan. Fastener dimensions and counts shown here belong to the training model. Use the service manual for your exact vehicle for actual parts, torque and tightening sequences.</p></dialog><script>
+const stations=[-1.24,0,1.24], banks=[-1,1];
+const crankY=-.52, throwRadius=.24, boreRadius=.34;
+const bankPoint=(x,d,s)=>[x,-.52+d*.86,s*d*.51];
+const colors={steel:'#9db4c2', gold:'#e7b469', teal:'#80d9df', copper:'#d88764', blue:'#7aa7dc', dark:'#5e7584', white:'#e4e8d6'};
+const pieces=[];
+const chapters=['Block & crank','Pistons & rods','Cylinder heads','Valve timing','Air & exhaust','Lubrication','Ignition'];
+function part(chapter, name, location, color, point, purpose, why, draw){
+  pieces.push({chapter,name,location,color,point,purpose,why,draw});
+}
+const cylinders=banks.flatMap((s,bank)=>stations.map((x,i)=>({x,s,i,n:bank*3+i+1, label:'Cylinder '+(bank*3+i+1)})));
+for(const c of cylinders)c.x+=c.s*.13;
+const mainStations=[-1.86,-.62,.62,1.86];
+part(0,'Engine block','Test stand',colors.dark,[0,-.25,0],
+ 'The block holds six cylinders in two banks and supports the crankshaft.',
+ 'The V arrangement puts two rows of three around one shaft, shortening the engine compared with six cylinders in a row.',()=>engine(0,0));
+for(const [i,x] of mainStations.entries())part(0,'Main bearing shell','Saddle '+(i+1),colors.steel,[x,-.50,0],
+ 'A thin replaceable shell supports a crankshaft journal on a film of oil.',
+ 'It fits in a curved saddle in the block so the crankshaft can turn in line.',()=>{
+  if(cutaway||inspecting)tube([x-.10,crankY,0],[x+.10,crankY,0],.224,colors.steel,12,.224,.184,Math.PI,Math.PI);
+ });
+part(0,'Crankshaft thrust washers','Saddle 2',colors.gold,[-.62,crankY+.19,0],
+ 'Thrust washers limit how far the crankshaft can slide forward and back.',
+ 'Fit the upper pair before lowering the crankshaft. This model carries the matching lower pair on the numbered cap.',()=>{
+  if(!cutaway&&!inspecting)return;
+  for(const x of [-.773,-.467])tube([x-.023,crankY,0],[x+.023,crankY,0],.292,colors.gold,12,.292,.186,Math.PI,Math.PI);
+ });
+part(0,'Crankshaft','Center of block',colors.gold,[0,-.52,0],
+ 'The crankshaft turns the back-and-forth push from the pistons into rotation.',
+ 'It sits between the two banks so connecting rods from both sides can push on its offset journals.',p=>engine(1,p));
+for(const i of [1,2,0,3]){
+ const x=mainStations[i];
+ part(0,'Main bearing cap','Saddle '+(i+1),colors.dark,[x,-.73,0],
+ 'The cap holds the lower bearing half and captures the crankshaft in its saddle.',
+ 'Each cap closes around a main journal so the shaft stays supported while it rotates.',()=>{
+  if(cutaway||inspecting){
+    tube([x-.126,crankY,0],[x+.126,crankY,0],.29,colors.dark,12,.29,.225,Math.PI);
+    tube([x-.10,crankY,0],[x+.10,crankY,0],.224,colors.steel,12,.224,.184,Math.PI);
+    if(i===1)for(const edge of [x-.153,x+.153])tube([edge-.023,crankY,0],[edge+.023,crankY,0],.292,colors.gold,12,.292,.186,Math.PI);
+    for(const z of [-.25,.25])tube([x,-.85,z],[x,-.63,z],.05,colors.steel,6);
+  }
+ });
+}
+function cylinderCycle(c,phase){
+  const turn=4*Math.PI;
+  const angle=phase+c.i*Math.PI*2/3-Math.atan2(c.s*.51,.86)+(c.s>0?2*Math.PI:0);
+  return ((angle%turn)+turn)%turn;
+}
+function valveTravel(c,phase,intake){
+  const interval=cylinderCycle(c,phase)-(intake?0:3*Math.PI);
+  return running&&interval>0&&interval<Math.PI?Math.sin(interval)*.10:0;
+}
+function crankPin(i,phase,x){
+  const a=phase+i*Math.PI*2/3;
+  return [x,crankY+Math.cos(a)*throwRadius,Math.sin(a)*throwRadius];
+}
+function motion(c,phase){
+  const pin=crankPin(c.i,phase,c.x);
+  const vertical=pin[1]-crankY;
+  const along=vertical*.86+pin[2]*c.s*.51;
+  const across=pin[2]*.86-vertical*c.s*.51;
+  const rodLength=1.32;
+  const piston=along+Math.sqrt(rodLength**2-across**2)+.11;
+  return {pin,piston,at:d=>bankPoint(c.x,piston+d,c.s)};
+}
+for(const c of cylinders){
+ const {x,s,label}=c;
+ const benchTarget=d=>benchPiston(0,d,true);
+ const drawFarClip=center=>{
+   const [a,b,d]=center;
+   tube([a-.238,b,d],[a-.219,b,d],.056,colors.steel,16,.056,.042,1.8*Math.PI);
+ };
+ const benchStart=pieces.length;
+ c.drawBench=()=>{
+   const benchEnd=pistonStep;
+   if(step<benchStart||step>benchEnd||placement?.part===pistonStep)return;
+   tube(benchPiston(0,-.20),benchPiston(0,.15),.308,'#38606a',16);
+   tube(benchPiston(0,-.73),benchPiston(0,-.12),.062,'#627483');
+   drawFarClip(benchPiston(0,-.11));
+ };
+ const offset=()=>{
+   if(inspecting)return 0;
+   if(placement?.part===pistonStep)return 1.05*placementRemaining;
+   return step<=pistonStep?1.05:0;
+ };
+ const benchPiston=(phase,d,forceBench=false)=>{
+   const {piston}=motion(c,phase);
+   return bankPoint(x,piston+d+(forceBench?1.05:offset()),s);
+ };
+ part(1,'Wrist pin',label,colors.steel,()=>benchTarget(-.11),
+ 'The wrist pin joins the piston to the small end of the connecting rod and lets the rod pivot.',
+ 'It slides sideways through the piston bosses and the rod eye. The bench piston has a clip on its far end. After sliding in the pin, secure the open end with the second clip.',phase=>{
+   if(!cutaway&&!inspecting)return;
+   const [px,py,pz]=benchPiston(phase,-.11);
+   tube([px-.23,py,pz],[px+.23,py,pz],.055,colors.steel);
+ });
+ const insertIndex=pieces.length;
+ part(1,'Piston & connecting rod',label,colors.teal,()=>motion(c,0).at(.03),
+ 'The piston receives the push from expanding gas. A wrist pin lets the connecting rod pivot under the piston.',
+ 'The open end of the rod sits over the crankshaft journal. The separate connecting-rod cap goes on next to close the opening.',phase=>{
+   if(!cutaway&&!inspecting)return;
+   const {pin,at}=motion(c,phase);
+   const depth=offset();
+   const rodEnd=[pin[0],pin[1]+.86*depth,pin[2]+s*.51*depth];
+   tube(at(-.20+depth),at(.15+depth),.315,colors.teal,16);
+   const wrist=at(-.11+depth);
+   drawFarClip(wrist);
+   const stemDirection=unit(wrist.map((v,i)=>v-rodEnd[i]));
+   const stemBase=rodEnd.map((v,i)=>v+stemDirection[i]*.138);
+   tube(stemBase,wrist,.076,colors.gold);
+   tube([x-.10,rodEnd[1],rodEnd[2]],[x+.10,rodEnd[1],rodEnd[2]],.152,colors.gold,12,.152,.107,Math.PI,Math.PI);
+ });
+ for(const [i, name, purpose] of [
+   [2,'Oil-control ring','Two thin rails and an expander form the oil-control ring pack, which scrapes excess oil from the cylinder wall.'],
+   [1,'Second compression ring','The second ring assists sealing and helps control oil on the cylinder wall.'],
+   [0,'Top compression ring','The top ring seals combustion pressure above the piston.']
+ ])part(1,name,label,colors.dark,()=>benchTarget(.120-i*.075),purpose,
+ 'Its groove holds the ring against the cylinder wall. Fit the oil-control ring first, then the second and top rings.',phase=>{
+   if(!cutaway&&!inspecting)return;
+   const height=.108-i*.075;
+   const ring=(low,high,radius,color,start=0)=>{
+     tube(benchPiston(phase,height+low),benchPiston(phase,height+high),radius,color,24,radius,.311,2*Math.PI-.16,start);
+   };
+   if(i===2){
+     ring(-.011,-.002,boreRadius,colors.steel,.6);
+     ring(-.002,.025,boreRadius-.007,colors.gold,2.3);
+     ring(.025,.034,boreRadius,colors.steel,4.1);
+   }else ring(0,.027,boreRadius,colors.dark,i*2.1);
+ });
+ pieces.push(pieces.splice(insertIndex,1)[0]);
+ const pistonStep=pieces.length-1;
+ part(1,'Connecting-rod cap',label,colors.copper,()=>{const [a,b,d]=motion(c,0).pin;return [a,b-.13,d];},
+ 'The cap closes the big end of the rod around the crankshaft journal.',
+ 'A split big end lets the rod fit around a journal between crankshaft webs.',phase=>{
+   if(!cutaway&&!inspecting)return;
+   const {pin:[px,py,pz]}=motion(c,phase);
+   tube([px-.10,py,pz],[px+.10,py,pz],.152,colors.copper,12,.152,.107,Math.PI);
+   for(const z of [-.11,.11]){
+     tube([px,py-.123,pz+z],[px,py-.145,pz+z],.060,colors.copper,12,.060,.032);
+   }
+ });
+}
+part(5,'Oil pump','Lower drive end',colors.gold,[1.79,-.80,0],
+ 'The pump moves oil under pressure to bearings and other moving parts.',
+ 'It connects the pickup to the oil passages. Its position depends on the engine’s design.',()=>{
+  if(cutaway||inspecting)tube([1.67,-.80,0],[1.95,-.80,0],.20,colors.gold);
+ });
+part(5,'Oil pickup','Above the pan floor',colors.steel,[.43,-1.14,0],
+ 'The pickup draws oil through a screen before the oil reaches the pump.',
+ 'The inlet sits low in the pan so it can draw from the oil that collects there.',()=>{
+  if(cutaway||inspecting){tube([.43,-1.12,0],[1.74,-.83,0],.060,colors.steel);box(.43,-1.14,0,.32,.075,.29,colors.steel);}
+ });
+part(5,'Oil pan','Bottom of block',colors.dark,[0,-1.20,0],
+ 'This wet-sump engine stores its oil in the pan.',
+ 'Gravity returns oil to the lowest part of the engine so the pickup can draw it again.',()=>engine(7,0));
+const drawHeadBenches=[];
+for(const s of banks){
+ const label=s<0?'Bank A':'Bank B';
+ const headIndex=pieces.length;
+ const headOffset=()=>headStandOffset(seatedHead);
+ const valvePoint=(x,d)=>bankPoint(x,d+headOffset(),s);
+ function headShell(depth,color,section){
+   const [,cy,cz]=bankPoint(0,2.05+depth,s);
+   if(!section)box(s*.13,cy,cz,4.04,.34,1.08,color,s*.535);
+   else for(const c of cylinders.filter(c=>c.s===s)){
+     tube(bankPoint(c.x,1.94+depth,s),bankPoint(c.x,2.22+depth,s),.53,color,20,.53,.41,Math.PI,Math.PI);
+     for(const offset of [-.20,.20])tube(bankPoint(c.x+offset,2.23+depth,s),bankPoint(c.x+offset,2.32+depth,s),.084,color,12,.084,.038);
+   }
+ }
+ drawHeadBenches.push(()=>{
+   if(step>=headIndex&&step<=seatedHead&&!(step===seatedHead&&seated)&&placement?.part!==seatedHead)headShell(.58,colors.dark,true);
+ });
+ part(2,'Head gasket',label,colors.gold,bankPoint(0,1.92,s),'The gasket seals combustion pressure and separates oil and coolant passages.',
+ 'It is clamped between the flat faces of the block and the cylinder head.',()=>{
+   for(const {x} of cylinders.filter(c=>c.s===s))tube(bankPoint(x,1.90,s),bankPoint(x,1.94,s),.53,colors.gold,20,.53,.36);
+   const [,y,z]=bankPoint(0,1.92,s);
+   for(const x of [-.62,.62])box(x+s*.13,y,z,.39,.04,.50,colors.gold,s*.535);
+ });
+ part(2,'Cylinder head',label,colors.steel,bankPoint(0,2.13,s),'The head forms the roof of three combustion chambers and carries the valve ports.',
+ 'One head caps each bank so its valves can open directly into the cylinders.',()=>headShell(headOffset(),colors.steel,false));
+ for(const c of cylinders.filter(c=>c.s===s)){
+   for(const [offset,name,color,purpose] of [[-.20,'Intake valve',colors.blue,'Opens a path for fresh air into the cylinder.'],[.20,'Exhaust valve',colors.copper,'Opens a path for spent gas to leave the cylinder.']]){
+     part(2,name,c.label,color,()=>valvePoint(c.x+offset,2.16),purpose,
+     'Fit this valve into the loose head before lowering the head onto the block. The valve seals against a seat in the head right where its port enters the chamber. This teaching model shows one of each valve per cylinder.',phase=>{
+       if(!cutaway&&!inspecting)return;
+       const travel=valveTravel(c,phase,offset<0);
+       tube(valvePoint(c.x+offset,1.92-travel),valvePoint(c.x+offset,2.40-travel),.035,color);
+       tube(valvePoint(c.x+offset,1.87-travel),valvePoint(c.x+offset,1.92-travel),.099,color,12,.082);
+       tube(valvePoint(c.x+offset,2.18),valvePoint(c.x+offset,2.21),.083,colors.steel,12,.083,.036);
+       tube(valvePoint(c.x+offset,2.34-travel),valvePoint(c.x+offset,2.37-travel),.083,colors.steel,12,.080,.036);
+       const coils=20;
+       const springPoint=i=>valvePoint(c.x+offset+Math.cos(i/coils*8*Math.PI)*.064,2.19+i/coils*(.15-travel));
+       for(let i=0;i<coils;i++){
+         const a=springPoint(i),b=springPoint(i+1);
+         a[2]+=Math.sin(i/coils*8*Math.PI)*.058;
+         b[2]+=Math.sin((i+1)/coils*8*Math.PI)*.058;
+         tube(a,b,.010,colors.steel,4);
+       }
+     });
+   }
+ }
+ pieces.push(...pieces.splice(headIndex,2));
+ const seatedHead=pieces.length-1;
+}
+for(const s of banks){
+ const label=s<0?'Bank A':'Bank B';
+ part(3,'Camshaft',label,colors.gold,bankPoint(0,2.39,s),
+ 'Raised lobes on the camshaft open the valves in a timed sequence.',
+ 'An overhead cam sits close to the valves. In a four-stroke engine it turns once for every two crankshaft turns.',phase=>{
+   const [,y,z]=bankPoint(0,2.36,s);
+   tube([-2,y,z],[2.05,y,z],.075,colors.gold);
+   for(const x of cylinders.filter(c=>c.s===s).map(c=>c.x)){
+     box(x-.20,y,z,.17,.29,.14,colors.gold,phase/2);
+     box(x+.20,y,z,.17,.29,.14,colors.gold,phase/2+Math.PI/2);
+   }
+   for(const x of [-1.78,-.61,.61,1.78]){
+     tube([x-.08,y,z],[x+.08,y,z],.15,colors.steel,14,.15,.079,Math.PI,Math.PI);
+   }
+ });
+}
+part(3,'Timing sprockets','Drive end',colors.gold,[2.21,1.14,.4],
+ 'Toothed wheels transfer crank motion to the camshafts through the timing drive.',
+ 'The sprockets sit at the ends of the shafts so the belt can link them in one plane.',phase=>timingGeometry(phase,false));
+part(3,'Timing belt','Drive end',colors.dark,[2.34,.65,0],
+ 'The toothed belt keeps the valves synchronized with the pistons.',
+ 'Align the timing marks before routing the belt over the crank and cam sprockets. The game starts them aligned.',phase=>timingGeometry(phase,true));
+part(3,'Belt tensioner','Drive end',colors.steel,[2.29,-.04,1.13],
+ 'The tensioner takes up slack and helps keep the belt teeth engaged.',
+ 'Apply tension after the belt is routed. The service procedure then calls for turning the crank by hand and rechecking the timing marks.',()=>tube([2.15,-.04,1.13],[2.31,-.04,1.13],.145,colors.steel));
+for(const s of banks){
+ part(3,'Valve cover',s<0?'Bank A':'Bank B',colors.dark,bankPoint(0,2.50,s),
+ 'The cover keeps oil inside the valvetrain area and dirt outside.',
+ 'It fits above the cam and valves to enclose parts that need lubrication.',()=>{
+   const [,y,z]=bankPoint(0,2.50,s);
+   for(const x of [-1.87,1.87])box(x+s*.13,y,z,.10,.32,1.03,colors.dark,s*.535);
+   for(const side of [-1,1])box(s*.13,y-side*.48*s*.51,z+side*.48*.86,3.84,.32,.075,colors.dark,s*.535);
+   box(s*.13,y+.135*.86,z+.135*s*.51,3.84,.065,1.03,colors.dark,s*.535);
+ });
+}
+part(4,'Intake manifold','Between the banks',colors.blue,[0,1.88,0],
+ 'Its runners carry incoming air to all six intake ports.',
+ 'The teaching engine places it between the banks so its runners can reach both heads.',()=>engine(5,0));
+for(const s of banks)part(4,'Exhaust manifold',s<0?'Bank A':'Bank B',colors.copper,[0,.55,s*1.63],
+ 'It gathers exhaust gas from the three cylinders in this bank.',
+ 'The manifold bolts beside the exhaust ports so each runner can collect gas from a nearby cylinder.',()=>{
+  for(const {x} of cylinders.filter(c=>c.s===s)){
+    tube([x+.20,1.18,s*1.34],[x,.77,s*1.81],.14,colors.copper);
+    tube([x,.77,s*1.81],[x+.24,.41,s*1.65],.14,colors.copper);
+  }
+  tube([-1.15,.41,s*1.65],[1.83,.41,s*1.65],.2,colors.copper);
+ });
+for(const c of cylinders){
+ const {x,s,label}=c;
+ part(6,'Spark plug',label,colors.white,bankPoint(x,2.43,s),
+ 'An electrical spark jumps the gap and ignites the compressed air-fuel mixture.',
+ 'The threaded end seals into the head with its electrode tip in the combustion chamber, near the valves.',phase=>{
+  tube(bankPoint(x,1.92,s),bankPoint(x,2.14,s),.048,colors.steel,12);
+  for(let d=1.96;d<2.11;d+=.027)tube(bankPoint(x,d,s),bankPoint(x,d+.012,s),.055,'#748899',10);
+  tube(bankPoint(x,2.107,s),bankPoint(x,2.12,s),.069,colors.steel,16,.069,.049);
+  tube(bankPoint(x,2.12,s),bankPoint(x,2.19,s),.085,colors.steel,6);
+  tube(bankPoint(x,1.89,s),bankPoint(x,1.92,s),.019,colors.white,8);
+  tube(bankPoint(x+.039,1.87,s),bankPoint(x+.039,1.93,s),.012,colors.steel,6);
+  tube(bankPoint(x+.011,1.87,s),bankPoint(x+.039,1.87,s),.012,colors.steel,6);
+  tube(bankPoint(x,2.12,s),bankPoint(x,2.42,s),.065,colors.white,10);
+  tube(bankPoint(x,2.42,s),bankPoint(x,2.50,s),.039,colors.gold,8);
+  if(cutaway&&running&&Math.abs(cylinderCycle(c,phase)-2*Math.PI)<.17){
+    tube(bankPoint(x,1.85,s),bankPoint(x,1.94,s),.063,'#f6d387',8,.02);
+  }
+ });
+}
+for(const {x,s,label} of cylinders)part(6,'Ignition coil',label,colors.blue,bankPoint(x,2.55,s),
+ 'The coil supplies the high voltage needed to jump the plug gap.',
+ 'This engine uses one coil directly above each plug, giving each cylinder its own ignition source.',()=>{
+  tube(bankPoint(x,2.43,s),bankPoint(x,2.54,s),.087,colors.dark,10);
+  tube(bankPoint(x,2.54,s),bankPoint(x,2.69,s),.113,colors.blue,8);
+  const [a,b,d]=bankPoint(x,2.63,s);
+  box(a+.12,b,d,.15,.11,.13,colors.blue,s*.535);
+ });
+
+const up=[0,1,0], down=[0,-1,0], drive=[1,0,0];
+const mounts=(points,axis,kind='bolt')=>points.map(point=>({point,axis,kind}));
+function fastening(part){
+  const n=part.name;
+  const s=part.location==='Bank A'?-1:1;
+  const cylinder=cylinders.find(c=>c.label===part.location);
+  const bankAxis=[0,.86,.51*s];
+  const bolts=(size,tool,positions,axis)=>({size,tool,items:mounts(positions,axis)});
+  if(n==='Main bearing cap'){
+    const x=part.point[0];
+    return bolts('M10 × 1.25 × 50 mm', '14 mm socket',[-.25,.25].map(z=>[x,-.86,z]),down);
+  }
+  if(n==='Wrist pin'){
+    return {size:'One 22 mm retaining clip',tool:'Internal retaining-ring pliers',items:[
+      {point:phase=>{const {at}=motion(cylinder,phase);
+        const pistonIndex=pieces.findIndex(p=>p.name==='Piston & connecting rod'&&p.location===part.location);
+        const depth=placement?.part===pistonIndex?1.05*placementRemaining:step<=pistonIndex?1.05:0;
+        const [x,y,z]=at(-.11+depth);return [x+.235,y,z];},axis:drive,kind:'clip'}
+    ]};
+  }
+  if(n==='Connecting-rod cap'){
+    return {size:'Two M8 × 1.0 hex nuts',tool:'12 mm socket',items:[-.11,.11].map(z=>({
+      point:phase=>{const [x,y,pz]=motion(cylinder,phase).pin;return [x,y-.145,pz+z];},axis:down,kind:'nut'
+    }))};
+  }
+  if(n==='Intake valve'||n==='Exhaust valve'){
+    return {size:'Two keeper halves, 6 mm valve stem',tool:'Valve spring compressor',items:[
+      {point:phase=>{const [x,y,z]=bankPoint(cylinder.x+(n==='Intake valve'?-.20:.20),2.37-valveTravel(cylinder,phase,n==='Intake valve'),cylinder.s);
+        const head=pieces.findIndex(p=>p.name==='Cylinder head'&&p.location===(cylinder.s<0?'Bank A':'Bank B'));
+        const lift=headStandOffset(head);
+        return [x,y+lift*.86,z+lift*.51*cylinder.s];},
+        axis:[0,.86,cylinder.s*.51],kind:'keepers'}
+    ]};
+  }
+  if(n==='Cylinder head'){
+    const points=[-.62,.62,-1.58,1.58].flatMap(x=>[-.33,.33].map(z=>{
+      const [a,b,c]=bankPoint(x+s*.13,2.23,s);return [a,b-z*.51*s,c+z*.86];
+    }));
+    return bolts('M10 × 1.5 × 90 mm','14 mm socket',points,bankAxis);
+  }
+  if(n==='Camshaft')return bolts('M6 × 1.0 × 30 mm','10 mm socket',
+    [-1.78,-.61,.61,1.78].map(x=>bankPoint(x,2.47,s)),bankAxis);
+  if(n==='Timing sprockets')return bolts('M10 × 1.25 × 35 mm','14 mm socket',
+    [[2.35,crankY,0],...banks.map(s=>[2.35,...bankPoint(0,2.36,s).slice(1)])],drive);
+  if(n==='Belt tensioner')return bolts('M8 × 1.25 × 30 mm','12 mm socket',[[2.31,-.04,1.13]],drive);
+  if(n==='Valve cover')return bolts('M6 × 1.0 × 25 mm','10 mm socket',
+    [-1.68,-.55,.55,1.68].map(x=>bankPoint(x,2.70,s)),bankAxis);
+  if(n==='Intake manifold')return bolts('M8 × 1.25 × 35 mm','12 mm socket',
+    [-1.58,0,1.58].flatMap(x=>[-.24,.24].map(z=>[x,1.91,z])),up);
+  if(n==='Exhaust manifold')return {size:'Six M8 × 1.25 hex nuts',tool:'12 mm socket',
+    items:mounts(cylinders.filter(c=>c.s===s).flatMap(({x})=>[-.13,.13].map(d=>[x+d,1.03,s*1.47])),[0,0,s],'nut')};
+  if(n==='Oil pump')return bolts('M6 × 1.0 × 25 mm','10 mm socket',[[1.95,-.70,0],[1.95,-.90,.12],[1.95,-.90,-.12]],drive);
+  if(n==='Oil pickup')return bolts('M6 × 1.0 × 20 mm','10 mm socket',[[1.69,-.87,.06],[1.81,-.87,-.06]],down);
+  if(n==='Oil pan')return bolts('M6 × 1.0 × 20 mm','10 mm socket',
+    [-1.8,-.9,0,.9,1.8].flatMap(x=>[-.68,.68].map(z=>[x,-.97,z])),down);
+  if(n==='Ignition coil')return bolts('M6 × 1.0 × 20 mm','10 mm socket',
+    [bankPoint(cylinder.x+.17,2.70,cylinder.s)],[0,.86,.51*cylinder.s]);
+  return null;
+}
+function headStandOffset(index){
+  if(inspecting)return 0;
+  if(placement?.part===index)return .58*placementRemaining;
+  return step<index||(step===index&&!seated) ? .58 : 0;
+}
+const buildHardware=pieces.map(fastening);
+const fitTools={
+  'Engine block':'Hand fit on the training stand',
+  'Main bearing shell':'Hand fit the shell into its saddle',
+  'Crankshaft thrust washers':'Hand fit the two upper thrust washers',
+  'Crankshaft':'Lower onto the prepared main bearings',
+  'Oil-control ring':'Hand fit the oil ring assembly',
+  'Second compression ring':'Piston-ring expander',
+  'Top compression ring':'Piston-ring expander',
+  'Piston & connecting rod':'Piston-ring compressor',
+  'Head gasket':'Hand fit and align to the bank',
+  'Timing belt':'Hand route over aligned sprockets',
+  'Spark plug':'16 mm deep spark-plug socket · M14 × 1.25 plug thread'
+};
+
+const includedComponents={
+  'Crankshaft thrust washers':'Two upper thrust washers',
+  'Main bearing cap':p=>p.location==='Saddle 2'?'Lower bearing shell and two lower thrust washers':'Lower bearing shell',
+  'Wrist pin':'Wrist pin and far-side clip pre-fitted to the bench piston',
+  'Oil-control ring':'Two rails and one expander',
+  'Second compression ring':'One split ring with an intentional end gap',
+  'Top compression ring':'One split ring with an intentional end gap',
+  'Piston & connecting rod':'Piston, rod and upper big-end saddle. Cap installs next.',
+  'Connecting-rod cap':'Lower big-end saddle with two nut seats',
+  'Intake valve':'Valve, spring, spring seat and retainer',
+  'Exhaust valve':'Valve, spring, spring seat and retainer',
+  'Camshaft':'Six lobes and four bearing caps',
+  'Timing sprockets':'One crank sprocket and two cam sprockets',
+  'Timing belt':'One continuous loop. This engine uses a belt drive.',
+  'Belt tensioner':'One pulley',
+  'Spark plug':'Hex body, sealing washer, insulator and two electrodes'
+};
+function contentsFor(part){
+  const contents=includedComponents[part.name];
+  return typeof contents==='function' ? contents(part) : contents;
+}
+function hardwareDescription(hardware){
+  if(!hardware)return '';
+  const count=hardware.items.every(item=>item.kind==='bolt') ? hardware.items.length+' bolts · ' : '';
+  return count+hardware.size;
+}
+
+</script><script>
+const offlineImages = {"Inside-Engine-_1_bb89a3af-4054-402c-b39c-b297daa79c21_2048x2048.webp": "", "V6-Engine-_7_2048x2048.webp": "", "V6-Engine-_13_2048x2048.webp": "", "Engine-Parts_2048x2048.webp": "", "Inside-Engine-_11_2048x2048.webp": "", "Wireframe-Engine-_8_2048x2048.webp": "", "Wireframe-Engine-_1_2048x2048.webp": "", "Full-3D-Engine_2048x2048.webp": "", "V6-Engine-_1_2048x2048.webp": ""};
+const $ = id => document.getElementById(id);
+const galleryFiles = [
+ ['Full-3D-Engine_2048x2048.webp','Complete engine'],
+ ['Engine-Parts_2048x2048.webp','Engine parts'],
+ ['V6-Engine-_1_2048x2048.webp','V6 reference 1'],
+ ['V6-Engine-_7_2048x2048.webp','V6 reference 7'],
+ ['V6-Engine-_13_2048x2048.webp','V6 reference 13'],
+ ['Inside-Engine-_1_bb89a3af-4054-402c-b39c-b297daa79c21_2048x2048.webp','Engine cutaway 1'],
+ ['Inside-Engine-_11_2048x2048.webp','Engine cutaway 11'],
+ ['Wireframe-Engine-_1_2048x2048.webp','Engine wireframe 1'],
+ ['Wireframe-Engine-_8_2048x2048.webp','Engine wireframe 8']
+];
+const total = pieces.length;
+const storageKey='v6-workshop-hardware-progress-v2';
+let step=0,seated=false,hardwareStart=null;
+try {
+  const saved=JSON.parse(localStorage.getItem(storageKey));
+  if(Number.isInteger(saved?.step)&&saved.step>=0&&saved.step<=total){
+    step=saved.step;
+    seated=Boolean(saved.seated&&buildHardware[step]);
+  }else{
+    const old=Number(localStorage.getItem('v6-workshop-detailed-progress-v1'));
+    if(Number.isInteger(old)&&old>0)step=Math.min(old,5);
+  }
+}catch {}
+function saveProgress(){try{localStorage.setItem(storageKey,JSON.stringify({step,seated}));}catch{}}
+let selected=null,running=false,cutaway=step<total,galleryIndex=0,inspecting=false;
+let yaw=-.59,tilt=.43,zoom=1,target=null,placement=null,speed=0;
+const canvas=$('scene'),ctx=canvas.getContext('2d');
+const overview={
+  'Block & crank':['Engine block','Main bearing shell','Crankshaft thrust washers','Crankshaft','Main bearing cap'],
+  'Pistons & rods':['Wrist pin','Piston & connecting rod','Top compression ring','Second compression ring','Oil-control ring','Connecting-rod cap'],
+  'Cylinder heads':['Head gasket','Cylinder head','Intake valve','Exhaust valve'],
+  'Valve timing':['Camshaft','Timing sprockets','Timing belt','Belt tensioner','Valve cover'],
+  'Air & exhaust':['Intake manifold','Exhaust manifold'],
+  'Lubrication':['Oil pump','Oil pickup','Oil pan'],
+  'Ignition':['Spark plug','Ignition coil']
+};
+function redrawUI(message){
+  const part=pieces[step],done=!part;
+  const hardware=buildHardware[step],tool=hardware?.tool??fitTools[part?.name];
+  const busy=Boolean(placement)||hardwareStart!==null;
+  $('hardware').hidden=!tool;
+  $('toolSize').textContent=tool?'Tool: '+tool:'';
+  $('fastenerSize').textContent=hardwareDescription(hardware);
+  $('hardwareNote').hidden=!hardware&&part?.name!=='Spark plug';
+  $('addHardware').hidden=!hardware;
+  $('addHardware').disabled=!seated||busy;
+  $('addHardware').textContent=hardwareStart!==null?'Installing hardware…':'Add hardware';
+  $('install').hidden=seated;
+  $('count').textContent=step+' / '+total+' installed';
+  $('progress').max=total;$('progress').value=step;
+  $('step').textContent=done?'Test stand':chapters[part.chapter]+' · Step '+(step+1)+' of '+total;
+  $('mission').textContent=done?(running?'Engine running':'Ready to start'):part.name+' · '+part.location;
+  $('description').textContent=done?'Start the V6 to unlock the diagnostic bay. Use Cutaway to see the internal parts.':part.purpose;
+  $('partWhy').hidden=done;
+  $('partWhy').textContent=done?'':'Why here? '+part.why;
+  $('feedback').textContent=message||(done?'Every build step is complete.':seated?'The part is seated. Add its hardware to continue.':selected?selected+' selected. Fit it at the marked location.':'Choose the matching part from the tray.');
+  $('install').disabled=busy||seated||(!done&&!selected);
+  $('inspect').disabled=$('hint').disabled=busy||seated;
+  $('view').disabled=busy;
+  $('install').textContent=done?(running?'Stop engine':'Start engine'):placement?'Fitting…':'Fit selected part';
+  $('hint').hidden=done;$('inspect').hidden=done;
+  $('inspect').setAttribute('aria-pressed',inspecting);
+  $('inspect').textContent=inspecting?'Back to assembly':'Inspect part';
+  $('diagnose').hidden=!done||!testStandUnlocked;
+  $('view').setAttribute('aria-pressed',cutaway);
+  $('viewLabel').textContent=inspecting?'Part inspection':cutaway?'Cutaway · transparent housings':'Assembly view';
+  const tray=$('parts');
+  const groups=done?[]:overview[chapters[part.chapter]];
+  if(tray.dataset.chapter!==String(part?.chapter)){
+    tray.replaceChildren();
+    tray.dataset.chapter=String(part?.chapter);
+    for(const name of groups){
+      const sample=pieces.find(p=>p.name===name);
+      const button=document.createElement('button');
+      const swatch=document.createElement('i');
+      button.className='part';button.dataset.name=name;button.style.setProperty('--part',sample.color);
+      button.append(swatch,document.createTextNode(name));
+      button.onclick=()=>{selected=name;redrawUI();};
+      tray.append(button);
+    }
+    if(done)tray.textContent='All parts installed. Head to the test stand.';
+  }
+  for(const b of tray.children){
+    b.disabled=busy||seated;
+    b.setAttribute('aria-pressed',b.dataset.name===selected);
+  }
+}
+let testStandUnlocked=step===total;
+function fit(){
+  if(placement||seated||hardwareStart!==null)return;
+  const part=pieces[step];
+  if(!part){
+    running=!running;
+    if(running){cutaway=true;testStandUnlocked=true;}
+    redrawUI(running?'Engine started. Open the diagnostic bay when you are ready.':'Engine stopped.');
+    return;
+  }
+  if(!selected){redrawUI('Choose a part from the tray first.');return;}
+  if(selected!==part.name){redrawUI('That part has a different job. Fit the '+part.name.toLowerCase()+' at '+part.location+'.');return;}
+  inspecting=false;
+  if([0,1,2,3,5].includes(part.chapter))cutaway=true;
+  if(globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
+    finishFit();
+    return;
+  }
+  const anchor=typeof part.point==='function'?part.point():part.point;
+  const approach=installationApproach(part);
+  placement={part:step,time:performance.now(),duration:1250,anchor,approach};
+  redrawUI('Watch the '+part.name.toLowerCase()+' seat at '+part.location+'.');
+}
+function finishFit(){
+  placement=null;
+  if(buildHardware[step]){
+    seated=true;saveProgress();
+    redrawUI('Part seated. Add the listed hardware.');
+    $('addHardware').focus?.();
+    return;
+  }
+  advanceStep();
+}
+function advanceStep(){
+  const part=pieces[step];
+  seated=false;hardwareStart=null;
+  step++;selected=null;saveProgress();
+  if(step===total)cutaway=false;
+  else if(pieces[step].chapter!==part.chapter)cutaway=[0,1,2,3,5].includes(pieces[step].chapter);
+  redrawUI('Installed '+part.name.toLowerCase()+' · '+part.location+'.');
+}
+function installationApproach(part){
+  const cylinder=cylinders.find(c=>c.label===part.location);
+  const side=cylinder?.s||(part.location==='Bank A'?-1:1);
+  if(part.name==='Wrist pin')return [1,0,0];
+  if(['Main bearing cap','Connecting-rod cap','Oil pan','Oil pickup'].includes(part.name))return [0,-.73,.21];
+  if(['Timing sprockets','Timing belt','Belt tensioner','Oil pump'].includes(part.name))return [1.04,0,0];
+  if(part.name==='Exhaust manifold')return [0,.10,side*1.05];
+  if(['Engine block','Crankshaft','Intake manifold'].includes(part.name))return [0,.98,0];
+  const distance=part.name==='Piston & connecting rod'?1.05:part.name==='Cylinder head'?.58:.83;
+  const bankAxis=Boolean(cylinder)||part.location.startsWith('Bank ');
+  return bankAxis?[0,.86*distance,side*.51*distance]:[0,distance,0];
+}
+$('install').onclick=fit;
+$('openInventory').onclick=()=>{
+  const inventory=$('inventoryRows');
+  inventory.replaceChildren();
+  for(const [i,part] of pieces.entries()){
+    const hardware=buildHardware[i];
+    const row=document.createElement('tr');
+    const status=i<step?'Installed':i===step?(seated?'Ready for hardware':'Current step'):'Pending';
+    for(const value of [i+1,part.name+' · '+part.location,contentsFor(part)||'One modeled part',
+                        hardwareDescription(hardware)||'Fitted with the part',status]){
+      const cell=document.createElement('td');cell.textContent=value;row.append(cell);
+    }
+    if(i===step)row.className='current-part';
+    inventory.append(row);
+  }
+  $('inventory').showModal();
+};
+$('showSources').onclick=()=>$('sequenceSources').showModal();
+$('addHardware').onclick=()=>{
+  if(!seated||hardwareStart!==null)return;
+  if(globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches){advanceStep();return;}
+  hardwareStart=performance.now();redrawUI('Watch the hardware enter its mounting points.');
+};
+$('hint').onclick=()=>redrawUI('Choose '+pieces[step].name+' and fit it at '+pieces[step].location+'.');
+$('inspect').onclick=()=>{inspecting=!inspecting;redrawUI(inspecting?'Drag to look around the loose part. The gold marker in assembly view shows where it fits.':undefined);};
+$('view').onclick=()=>{cutaway=!cutaway;inspecting=false;redrawUI();};
+$('reset').onclick=()=>{
+  if((step>0||seated)&&!window.confirm('Start over and clear this build?'))return;
+  step=0;seated=false;hardwareStart=null;selected=null;running=false;cutaway=true;inspecting=false;testStandUnlocked=false;placement=null;speed=0;phase=0;yaw=-.59;tilt=.43;zoom=1;saveProgress();redrawUI();
+};
+$('help').onclick=()=>$('instructions').showModal();
+function showReference(){
+  const [file,label]=galleryFiles[galleryIndex];
+  $('galleryImg').src=offlineImages[file];$('galleryImg').alt=label;
+  $('caption').textContent=label+' · '+(galleryIndex+1)+' / '+galleryFiles.length;
+}
+$('references').onclick=()=>{showReference();$('gallery').showModal();};
+$('closeGallery').onclick=()=>$('gallery').close();
+$('gallery').addEventListener('close',()=>$('references').focus());
+$('prev').onclick=()=>{galleryIndex=(galleryIndex+galleryFiles.length-1)%galleryFiles.length;showReference();};
+$('next').onclick=()=>{galleryIndex=(galleryIndex+1)%galleryFiles.length;showReference();};
+$('left').onclick=()=>yaw-=.32;$('right').onclick=()=>yaw+=.32;
+function adjustZoom(delta){zoom=Math.min(1.65,Math.max(.65,zoom+delta));}
+$('in').onclick=()=>adjustZoom(.13);$('out').onclick=()=>adjustZoom(-.13);
+canvas.addEventListener('wheel',e=>{e.preventDefault();adjustZoom(e.deltaY<0?.08:-.08);},{passive:false});
+let drag=null;
+canvas.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;drag={x:e.clientX,y:e.clientY,yaw,tilt};canvas.setPointerCapture(e.pointerId);};
+canvas.onpointermove=e=>{
+  if(!e.isPrimary||!drag)return;
+  yaw=drag.yaw+(e.clientX-drag.x)*.009;
+  tilt=Math.min(1.25,Math.max(-.85,drag.tilt+(e.clientY-drag.y)*.009));
+};
+canvas.onpointerup=e=>{
+  if(!e.isPrimary||!drag)return;
+  const rect=canvas.getBoundingClientRect();
+  if(target&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6&&Math.hypot(e.clientX-rect.left-target.x,e.clientY-rect.top-target.y)<31)fit();
+  drag=null;
+};
+canvas.onpointercancel=()=>drag=null;
+
+const faces=[];
+let translation=[0,0,0],placementRemaining=0,movingFace=false,faceOpacity=1;
+function face(vertices,color){
+  faces.push({vertices:vertices.map(p=>p.map((v,i)=>v+translation[i])),color,moving:movingFace,opacity:faceOpacity});
+}
+function box(x,y,z,w,h,d,color,angle=0){
+  const points=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(([a,b,c])=>{
+    const py=b*h/2,pz=c*d/2;
+    return [x+a*w/2,y+py*Math.cos(angle)-pz*Math.sin(angle),z+py*Math.sin(angle)+pz*Math.cos(angle)];
+  });
+  for(const ids of [[0,3,2,1],[4,5,6,7],[0,4,7,3],[1,2,6,5],[3,7,6,2],[0,1,5,4]])face(ids.map(i=>points[i]),color);
+}
+function tube(a,b,r,color,sides=12,rEnd=r,inner=0,sweep=2*Math.PI,start=0){
+  const axis=unit(b.map((v,i)=>v-a[i]));
+  const u=unit(cross(axis,Math.abs(axis[1])>.9?[1,0,0]:[0,1,0])),v=cross(axis,u);
+  const partial=sweep<2*Math.PI;
+  const ring=(center,radius)=>Array.from({length:sides+1},(_,i)=>{
+    const angle=start+sweep*i/sides;
+    return center.map((value,j)=>value+radius*(Math.cos(angle)*u[j]+Math.sin(angle)*v[j]));
+  });
+  const low=ring(a,r),high=ring(b,rEnd);
+  const insideA=inner?ring(a,inner):null,insideB=inner?ring(b,inner):null;
+  for(let i=0;i<sides;i++){
+    const j=i+1;
+    face([low[i],low[j],high[j],high[i]],color);
+    if(inner){
+      face([insideA[i],insideB[i],insideB[j],insideA[j]],color);
+      face([low[j],low[i],insideA[i],insideA[j]],color);
+      face([high[i],high[j],insideB[j],insideB[i]],color);
+    }
+  }
+  if(inner&&partial){
+    for(const i of [0,sides])face([low[i],high[i],insideB[i],insideA[i]],color);
+  }else if(!inner){
+    face(low.slice(0,sides).reverse(),color);
+    face(high.slice(0,sides),color);
+  }
+}
+function cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+function unit(a){const n=Math.hypot(...a)||1;return a.map(v=>v/n);}
+function engine(part,phase){
+  if(part===0){
+    const c=colors.dark;
+    for(const {x,s} of cylinders){
+      tube(bankPoint(x,.70,s),bankPoint(x,1.90,s),.51,c,18,.51,boreRadius,
+        2*Math.PI);
+      const [,y,z]=bankPoint(x,1.89,s);
+      box(x,y-.06,z-s*.42,1.25,.12,.22,c,s*.535);
+      box(x,y+.06,z+s*.42,1.25,.12,.22,c,s*.535);
+    }
+    for(const x of mainStations){
+      tube([x-.132,crankY,0],[x+.132,crankY,0],.344,c,12,.344,.225,Math.PI,Math.PI);
+    }
+    for(const x of [-2.02,2.02])box(x,-.53,0,.18,.67,1.31,c);
+    for(const z of [-.60,.60])box(0,-.79,z,4.20,.18,.14,c);
+    for(const z of [-.61,.61])box(0,-.49,z,4.20,.49,.13,c);
+  }
+  if(part===1){
+    const c=colors.gold;
+    const journals=[[-2.25,-1.59],[-.89,-.35],[.35,.89],[1.59,2.40]];
+    for(const [a,b] of journals)tube([a,crankY,0],[b,crankY,0],.18,c,16);
+    for(const [i,x] of stations.entries()){
+      const a=crankPin(i,phase,x-.30),b=crankPin(i,phase,x+.30);
+      tube(a,b,.103,'#f2ca89',16);
+      for(const px of [x-.32,x+.32]){
+        const point=crankPin(i,phase,px);
+        tube([px-.04,crankY,0],[px+.04,point[1],point[2]],.13,c);
+        tube([px-.047,crankY-(point[1]-crankY)*.52,-point[2]*.52],
+             [px+.047,crankY-(point[1]-crankY)*.52,-point[2]*.52],.24,c,16);
+      }
+    }
+  }
+  if(part===5){
+    const c=colors.blue;
+    const y=1.78;
+    box(0,y,0,3.82,.26,.51,c);
+    for(const {x,s} of cylinders){
+      tube([x,y,s*.22],[x,1.85,s*.46],.128,c);
+      tube([x,1.85,s*.46],bankPoint(x-.20,2.06,s),.128,c);
+    }
+    tube([-2.17,y,0],[-1.88,y,0],.235,colors.steel,16,.235,.165);
+  }
+  if(part===7){
+    const c=colors.dark;
+    box(0,-1.39,0,4.10,.095,1.44,c);
+    for(const x of [-2.00,2.00])box(x,-1.14,0,.11,.43,1.44,c);
+    for(const z of [-.68,.68]){
+      box(0,-1.15,z,4.10,.44,.09,c);
+      box(0,-.93,z,4.10,.07,.16,colors.steel);
+    }
+  }
+}
+const camSprockets=banks.map(s=>bankPoint(0,2.36,s).slice(1));
+const tensionerPoint=[-.04,1.13];
+function timingGeometry(phase,beltOnly){
+  const gears=[[crankY,0,.22,phase],...camSprockets.map(([y,z])=>[y,z,.44,phase/2])];
+  if(!beltOnly){
+    for(const [y,z,r,a] of gears){
+      tube([2.03,y,z],[2.30,y,z],r,colors.gold,24);
+      tube([2.30,y,z],[2.35,y,z],r*.64,'#584833');
+      for(let i=0;i<Math.round(r*45);i++){
+        const angle=a+i*2*Math.PI/Math.round(r*45);
+        const p=[2.18,y+Math.cos(angle)*r,z+Math.sin(angle)*r];
+        box(...p,.17,.028,.048,colors.gold,angle);
+      }
+      box(2.36,y+Math.cos(a)*r*.69,z+Math.sin(a)*r*.69,.037,.065,.065,colors.white);
+    }
+    return;
+  }
+  const path=[];
+  for(let i=0;i<72;i++){
+    const angle=i*Math.PI/36, dy=Math.cos(angle),dz=Math.sin(angle);
+    let best=null,support=-Infinity;
+    for(const [y,z,r] of [...gears,[...tensionerPoint,.145]]){
+      const candidate=y*dy+z*dz+r;
+      if(candidate>support){support=candidate;best=[y+(r+.018)*dy,z+(r+.018)*dz];}
+    }
+    path.push(best);
+  }
+  const outer=path.map(([y,z],i)=>{
+    const angle=i*Math.PI/36;
+    return [y+.046*Math.cos(angle),z+.046*Math.sin(angle)];
+  });
+  for(const [i,p] of path.entries()){
+    const j=(i+1)%path.length, q=path[j], a=outer[i], b=outer[j];
+    const corners=[[2.15,...p],[2.15,...q],[2.15,...b],[2.15,...a],
+                   [2.31,...p],[2.31,...q],[2.31,...b],[2.31,...a]];
+    for(const side of [[0,1,5,4],[3,7,6,2],[0,3,2,1],[4,5,6,7]]){
+      face(side.map(k=>corners[k]),'#b18d4d');
+    }
+  }
+}
+let lastTime=0,phase=0;
+function drawFasteners(hardware,phase,elapsed=Infinity){
+  if(!hardware)return;
+  for(const [i,item] of hardware.items.entries()){
+    const age=elapsed-i*95;
+    if(age<0)continue;
+    const t=Math.min(1,age/650);
+    const distance=.79*(1-t)**2;
+    const a=typeof item.point==='function'?item.point(phase):item.point;
+    const at=d=>a.map((v,k)=>v+item.axis[k]*(distance+d));
+    movingFace=t<1;
+    if(item.kind==='clip'||item.kind==='keepers'){
+      tube(at(0),at(.026),item.kind==='clip'?.057:.055,colors.steel,12,.056,.041,
+        item.kind==='clip'?1.8*Math.PI:Math.PI);
+      if(item.kind==='keepers')tube(at(0),at(.026),.055,colors.steel,12,.055,.041,Math.PI,Math.PI);
+    }else if(item.kind==='nut'){
+      tube(at(0),at(.071),.081,colors.steel,6,.081,.033);
+      if(t===1)tube(at(-.095),at(.09),.031,colors.dark,8);
+    }else{
+      tube(at(-.17),at(.035),.033,colors.steel,8);
+      tube(at(0),at(.054),.072,colors.steel,6);
+    }
+  }
+  movingFace=false;
+}
+function render(time){
+  if(hardwareStart!==null&&time-hardwareStart>=650+95*(buildHardware[step].items.length-1)+160)advanceStep();
+  if(placement&&time-placement.time>=placement.duration)finishFit();
+  const t=placement?Math.min(1,Math.max(0,(time-placement.time)/(placement.duration-150))):1;
+  placementRemaining=1-t*t*(3-2*t);
+  const elapsed=Math.min(.05,(time-lastTime)/1000);lastTime=time;
+  speed+=(Number(running)-speed)*Math.min(1,elapsed*5);
+  phase+=elapsed*speed*11;
+  const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(2,devicePixelRatio||1);
+  if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  }
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  let scale=Math.min(w/6.3,h/5.15)*zoom;
+  let origin=[0,.12,0];
+  const sy=Math.sin(yaw),cy=Math.cos(yaw),st=Math.sin(tilt),ct=Math.cos(tilt);
+  function project(point){
+    const [x,y,z]=point.map((value,i)=>value-origin[i]);
+    const across=x*cy-z*sy,depth=x*sy+z*cy;
+    const vertical=y*ct-depth*st,away=y*st+depth*ct;
+    const p=13/(13-away);
+    return {x:w/2+across*scale*p,y:h/2-vertical*scale*p,z:away};
+  }
+  function line(a,b){
+    const p=project(a),q=project(b);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();
+  }
+  faces.length=0;translation=[0,0,0];movingFace=false;faceOpacity=1;
+  if(inspecting){
+    const previous=cutaway;
+    cutaway=false;
+    pieces[step].draw(0);
+    cutaway=previous;
+    const flat=faces.flatMap(f=>f.vertices);
+    if(flat.length){
+      const ranges=[0,1,2].map(i=>[Math.min(...flat.map(p=>p[i])),Math.max(...flat.map(p=>p[i]))]);
+      origin=ranges.map(([low,high])=>(low+high)/2);
+      scale=Math.min(w,h)*.56/Math.max(.35,...ranges.map(([low,high])=>high-low))*zoom;
+    }
+  }else{
+    ctx.strokeStyle='#91b6cd28';
+    for(let i=-5;i<=5;i++){line([i,-1.58,-5],[i,-1.58,5]);line([-5,-1.58,i],[5,-1.58,i]);}
+    box(0,-1.61,0,4.8,.13,2.68,'#344a56');
+    box(-1.55,-1.38,0,.36,.39,.68,'#556c75');box(1.55,-1.38,0,.36,.39,.68,'#556c75');
+    if(cutaway&&pieces[step]?.chapter===1)for(const cylinder of cylinders)cylinder.drawBench();
+    if(cutaway&&pieces[step]?.chapter===2)for(const drawBench of drawHeadBenches)drawBench();
+    if(placement){
+      ctx.strokeStyle='#c5f76985';ctx.lineWidth=1.5;ctx.setLineDash([5,5]);
+      line(placement.anchor,placement.anchor.map((v,i)=>v+placement.approach[i]));
+      ctx.setLineDash([]);
+    }
+    for(let i=0;i<step+Number(Boolean(placement)||seated);i++){
+      movingFace=placement?.part===i;
+      if(movingFace&&!['Piston & connecting rod','Cylinder head'].includes(pieces[i].name)){
+        translation=placement.approach.map(v=>v*placementRemaining);
+      }
+      const housing=['Engine block','Cylinder head','Valve cover','Oil pan'].includes(pieces[i].name);
+      faceOpacity=cutaway&&housing&&!movingFace ? .18 : 1;
+      pieces[i].draw(phase);
+      translation=[0,0,0];faceOpacity=1;
+      if(i<step)drawFasteners(buildHardware[i],phase);
+    }
+    if(hardwareStart!==null)drawFasteners(buildHardware[step],phase,time-hardwareStart);
+  }
+  movingFace=false;faceOpacity=1;
+  const polys=faces.map(f=>{
+    const p=f.vertices.map(project);
+    const normal=unit(cross(f.vertices[1].map((v,i)=>v-f.vertices[0][i]),f.vertices[2].map((v,i)=>v-f.vertices[0][i])));
+    const intensity=.56+.44*Math.max(0,normal[0]*.28+normal[1]*.87+normal[2]*.39);
+    return {p,z:p.reduce((sum,v)=>sum+v.z,0)/p.length,c:f.color,intensity,moving:f.moving,opacity:f.opacity};
+  }).sort((a,b)=>a.z-b.z);
+  for(const {p,c,intensity,moving,opacity} of polys){
+    const rgb=c.slice(1).match(/../g).map(hex=>Math.round(parseInt(hex,16)*intensity));
+    ctx.globalAlpha=opacity;
+    ctx.fillStyle='rgb('+rgb.join(',')+')';ctx.strokeStyle=moving?'#c5f76980':'#111f2b46';ctx.lineWidth=.55;
+    ctx.beginPath();ctx.moveTo(p[0].x,p[0].y);for(const v of p.slice(1))ctx.lineTo(v.x,v.y);
+    ctx.closePath();ctx.fill();ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+  const anchor=placement?.anchor??pieces[step]?.point;
+  target=anchor&&!inspecting&&!seated?project(typeof anchor==='function'?anchor():anchor):null;
+  if(target){
+    const {x,y}=target;
+    ctx.fillStyle='#182719c9';ctx.strokeStyle='#c5f769';ctx.lineWidth=2;ctx.setLineDash([4,4]);
+    ctx.beginPath();ctx.arc(x,y,22,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#c5f769';ctx.font='bold 23px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('+',x,y-1);
+  }
+  requestAnimationFrame(render);
+}
+redrawUI();
+requestAnimationFrame(render);
+
+</script><script>
+const testNames=['Spark','Compression','Valve timing','Oil pressure'];
+const repairs=['Replace failed spark plug','Reseat leaking intake valve','Align cam and crank timing marks','Clear blocked oil pickup'];
+const cases=[
+  {symptom:'The engine shakes at idle and Cylinder 3 skips its power stroke.',test:0,
+   bad:'Cylinder 3 shows no spark at the plug. Its coil fires a known-good plug.',
+   good:'Cylinder 3 now sparks at the plug and contributes its power stroke.',
+   hint:'Start with the test that tells you whether Cylinder 3 can ignite its mixture.',
+   why:'The coil could fire a known-good plug, which isolated the original plug as the fault.'},
+  {symptom:'Cylinder 5 gets a spark but makes less power than the other cylinders.',test:1,
+   bad:'Cylinder 5 shows 48 psi. During the follow-up leak-down check, air escapes through its intake port with both valves supposed to be closed.',
+   good:'Cylinder 5 now shows 158 psi and the intake port stays sealed during the leak-down check.',
+   hint:'Check whether Cylinder 5 can trap and squeeze the air-fuel mixture.',
+   why:'Air escaping through the intake port during a closed-valve check pointed to an intake valve seal.'},
+  {symptom:'The entire engine runs rough after timing-belt work. Spark and oil pressure are present.',test:2,
+   bad:'The crank mark is at its reference position, but the Bank B cam mark is one tooth off.',
+   good:'Both cam marks meet their reference positions when the crank mark is aligned.',
+   hint:'Compare the marks that keep piston motion synchronized with valve motion.',
+   why:'The cam mark showed that one bank’s valves were opening at the wrong points in the piston cycle.'},
+  {symptom:'The oil warning appears just after startup. The engine is shut down for checks.',test:3,
+   bad:'The simulated pressure check reads 4 psi. A follow-up inspection finds debris covering the pickup screen.',
+   good:'The simulated check now reads 35 psi and oil reaches the bearings.',
+   hint:'Follow the oil path from the pan toward the pump and find where flow drops.',
+   why:'The blocked screen restricted the oil supply before it could reach the pump.'}
+];
+let caseIndex=0, observations=new Map(), repaired=false, verified=false;
+const baseline=['A test plug shows spark.','The cylinders in this check read about 158 psi.','The cam and crank timing marks line up.','The simulated oil pressure reads 35 psi.'];
+for(const [i,name] of testNames.entries()){
+  const b=document.createElement('button');b.textContent=name+' test';b.onclick=()=>test(i);$('tests').append(b);
+}
+$('repair').append(new Option('Choose a repair',''));
+for(const [i,name] of repairs.entries())$('repair').append(new Option(name,String(i)));
+function showCase(){
+  const scenario=cases[caseIndex];
+  $('symptom').textContent=scenario.symptom;
+  $('evidence').replaceChildren();
+  for(const [i,value] of observations){
+    const item=document.createElement('li');
+    item.textContent=testNames[i]+': '+value;
+    $('evidence').append(item);
+  }
+  $('fix').disabled=repaired||verified||$('repair').value==='';
+}
+function resetCase(){
+  caseIndex=Number($('fault').value);observations=new Map();repaired=false;verified=false;
+  $('repair').value='';$('diagFeedback').textContent='Pick a test and look for a result that explains the symptom.';showCase();
+}
+function test(i){
+  const scene=cases[caseIndex];
+  const result=i===scene.test?(repaired?scene.good:scene.bad):baseline[i];
+  observations.set(i,result);
+  if(repaired&&i===scene.test){
+    verified=true;
+    $('diagFeedback').textContent='Fix verified. '+scene.why;
+  }else if(!verified)$('diagFeedback').textContent=result;
+  showCase();
+}
+$('diagnose').onclick=()=>$('diagnostics').showModal();
+$('fault').onchange=resetCase;$('resetCase').onclick=resetCase;
+$('repair').onchange=showCase;
+$('diagHint').onclick=()=>$('diagFeedback').textContent=repaired?'Repeat the test that found the fault.':cases[caseIndex].hint;
+$('fix').onclick=()=>{
+  const scene=cases[caseIndex];
+  if(!observations.has(scene.test)){
+    $('diagFeedback').textContent='Gather evidence first. Which test could confirm the cause?';return;
+  }
+  if(Number($('repair').value)!==caseIndex){
+    $('diagFeedback').textContent='The symptom remains. Review the abnormal result and choose a repair that addresses it.';return;
+  }
+  repaired=true;
+  $('diagFeedback').textContent='Repair applied. Repeat the abnormal test to verify the fix.';showCase();
+};
+resetCase();
+
+</script></body></html>
